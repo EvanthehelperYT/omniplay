@@ -1,0 +1,1880 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>OmniPlay — Universal Video Player</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <style>*,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com*/*,:after,:before{box-sizing:border-box;border:0 solid #e5e7eb}:after,:before{--tw-content:""}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;-o-tab-size:4;tab-size:4;font-family:Inter,system-ui,-apple-system,sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{opacity:1;color:#9ca3af}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border-width:0}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.bottom-5{bottom:1.25rem}.left-1\/2{left:50%}.left-3\.5{left:.875rem}.right-2{right:.5rem}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.ml-0\.5{margin-left:.125rem}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-1\.5{margin-top:.375rem}.mt-2{margin-top:.5rem}.mt-2\.5{margin-top:.625rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.block{display:block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.aspect-video{aspect-ratio:16/9}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-12{height:3rem}.h-14{height:3.5rem}.h-16{height:4rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-32{height:8rem}.h-4{height:1rem}.h-6{height:1.5rem}.h-8{height:2rem}.h-9{height:2.25rem}.h-full{height:100%}.max-h-48{max-height:12rem}.min-h-\[220px\]{min-height:220px}.min-h-screen{min-height:100vh}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-12{width:3rem}.w-16{width:4rem}.w-24{width:6rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-6{width:1.5rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-\[min\(92vw\2c 28rem\)\]{width:min(92vw,28rem)}.w-full{width:100%}.min-w-0{min-width:0}.min-w-\[900px\]{min-width:900px}.max-w-7xl{max-width:80rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-x-1\/2{--tw-translate-x:-50%}.-translate-x-1\/2,.translate-y-3{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-3{--tw-translate-y:0.75rem}@keyframes spin{to{transform:rotate(1turn)}}.animate-spin{animation:spin 1s linear infinite}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;-moz-user-select:none;user-select:none}.list-decimal{list-style-type:decimal}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.25rem*var(--tw-space-y-reverse))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.5rem*var(--tw-space-y-reverse))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)));margin-bottom:calc(.75rem*var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.break-all{word-break:break-all}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-md{border-radius:.375rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-0{border-width:0}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-b-2{border-bottom-width:2px}.border-t{border-top-width:1px}.border-amber-400\/30{border-color:rgba(251,191,36,.3)}.border-amber-500\/25{border-color:rgba(245,158,11,.25)}.border-amber-500\/30{border-color:rgba(245,158,11,.3)}.border-blue-500\/30{border-color:rgba(59,130,246,.3)}.border-borderline{--tw-border-opacity:1;border-color:rgb(35 42 61/var(--tw-border-opacity,1))}.border-borderline\/60{border-color:rgba(35,42,61,.6)}.border-borderline\/70{border-color:rgba(35,42,61,.7)}.border-cyan-500\/30{border-color:rgba(6,182,212,.3)}.border-emerald-500\/30{border-color:rgba(16,185,129,.3)}.border-indigo-500{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.border-indigo-500\/20{border-color:rgba(99,102,241,.2)}.border-indigo-500\/30{border-color:rgba(99,102,241,.3)}.border-indigo-500\/50{border-color:rgba(99,102,241,.5)}.border-rose-500\/30{border-color:rgba(244,63,94,.3)}.border-teal-500\/30{border-color:rgba(20,184,166,.3)}.border-transparent{border-color:transparent}.border-t-indigo-400{--tw-border-opacity:1;border-top-color:rgb(129 140 248/var(--tw-border-opacity,1))}.bg-\[\#06080d\]{--tw-bg-opacity:1;background-color:rgb(6 8 13/var(--tw-bg-opacity,1))}.bg-\[\#090b10\]\/95{background-color:rgba(9,11,16,.95)}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36/var(--tw-bg-opacity,1))}.bg-amber-500\/10{background-color:rgba(245,158,11,.1)}.bg-amber-500\/15{background-color:rgba(245,158,11,.15)}.bg-black{--tw-bg-opacity:1;background-color:rgb(0 0 0/var(--tw-bg-opacity,1))}.bg-black\/65{background-color:rgba(0,0,0,.65)}.bg-blue-500\/15{background-color:rgba(59,130,246,.15)}.bg-canvas{--tw-bg-opacity:1;background-color:rgb(9 11 16/var(--tw-bg-opacity,1))}.bg-canvas\/50{background-color:rgba(9,11,16,.5)}.bg-canvas\/70{background-color:rgba(9,11,16,.7)}.bg-canvas\/80{background-color:rgba(9,11,16,.8)}.bg-cyan-400{--tw-bg-opacity:1;background-color:rgb(34 211 238/var(--tw-bg-opacity,1))}.bg-cyan-500\/15{background-color:rgba(6,182,212,.15)}.bg-elevated{--tw-bg-opacity:1;background-color:rgb(23 28 43/var(--tw-bg-opacity,1))}.bg-elevated\/95{background-color:rgba(23,28,43,.95)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153/var(--tw-bg-opacity,1))}.bg-emerald-500\/15{background-color:rgba(16,185,129,.15)}.bg-indigo-400{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.bg-indigo-500{--tw-bg-opacity:1;background-color:rgb(99 102 241/var(--tw-bg-opacity,1))}.bg-indigo-500\/10{background-color:rgba(99,102,241,.1)}.bg-indigo-500\/15{background-color:rgba(99,102,241,.15)}.bg-indigo-500\/20{background-color:rgba(99,102,241,.2)}.bg-rose-400{--tw-bg-opacity:1;background-color:rgb(251 113 133/var(--tw-bg-opacity,1))}.bg-rose-500\/10{background-color:rgba(244,63,94,.1)}.bg-sky-400{--tw-bg-opacity:1;background-color:rgb(56 189 248/var(--tw-bg-opacity,1))}.bg-slate-500{--tw-bg-opacity:1;background-color:rgb(100 116 139/var(--tw-bg-opacity,1))}.bg-surface{--tw-bg-opacity:1;background-color:rgb(17 21 32/var(--tw-bg-opacity,1))}.bg-surface\/60{background-color:rgba(17,21,32,.6)}.bg-surface\/80{background-color:rgba(17,21,32,.8)}.bg-surface\/90{background-color:rgba(17,21,32,.9)}.bg-surface\/95{background-color:rgba(17,21,32,.95)}.bg-teal-500\/15{background-color:rgba(20,184,166,.15)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right,var(--tw-gradient-stops))}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgba(99,102,241,0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from),var(--tw-gradient-to)}.to-cyan-400{--tw-gradient-to:#22d3ee var(--tw-gradient-to-position)}.fill-white{fill:#fff}.object-cover{-o-object-fit:cover;object-fit:cover}.p-1{padding:.25rem}.p-1\.5{padding:.375rem}.p-2{padding:.5rem}.p-2\.5{padding:.625rem}.p-3{padding:.75rem}.p-4{padding:1rem}.px-1\.5{padding-left:.375rem;padding-right:.375rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-0\.5{padding-top:.125rem;padding-bottom:.125rem}.py-1{padding-top:.25rem;padding-bottom:.25rem}.py-1\.5{padding-top:.375rem;padding-bottom:.375rem}.py-10{padding-top:2.5rem;padding-bottom:2.5rem}.py-2{padding-top:.5rem;padding-bottom:.5rem}.py-2\.5{padding-top:.625rem;padding-bottom:.625rem}.py-3{padding-top:.75rem;padding-bottom:.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.pb-2\.5{padding-bottom:.625rem}.pb-4{padding-bottom:1rem}.pl-10{padding-left:2.5rem}.pl-4{padding-left:1rem}.pl-5{padding-left:1.25rem}.pr-20{padding-right:5rem}.pt-2\.5{padding-top:.625rem}.pt-3{padding-top:.75rem}.text-left{text-align:left}.text-center{text-align:center}.align-top{vertical-align:top}.font-mono{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,Liberation Mono,Courier New,monospace}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-medium{font-weight:500}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-amber-100{--tw-text-opacity:1;color:rgb(254 243 199/var(--tw-text-opacity,1))}.text-amber-200{--tw-text-opacity:1;color:rgb(253 230 138/var(--tw-text-opacity,1))}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77/var(--tw-text-opacity,1))}.text-amber-400{--tw-text-opacity:1;color:rgb(251 191 36/var(--tw-text-opacity,1))}.text-blue-300{--tw-text-opacity:1;color:rgb(147 197 253/var(--tw-text-opacity,1))}.text-cyan-200{--tw-text-opacity:1;color:rgb(165 243 252/var(--tw-text-opacity,1))}.text-cyan-300{--tw-text-opacity:1;color:rgb(103 232 249/var(--tw-text-opacity,1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183/var(--tw-text-opacity,1))}.text-indigo-200{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.text-indigo-300{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.text-indigo-400{--tw-text-opacity:1;color:rgb(129 140 248/var(--tw-text-opacity,1))}.text-indigo-500{--tw-text-opacity:1;color:rgb(99 102 241/var(--tw-text-opacity,1))}.text-rose-200{--tw-text-opacity:1;color:rgb(254 205 211/var(--tw-text-opacity,1))}.text-rose-400{--tw-text-opacity:1;color:rgb(251 113 133/var(--tw-text-opacity,1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249/var(--tw-text-opacity,1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225/var(--tw-text-opacity,1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184/var(--tw-text-opacity,1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139/var(--tw-text-opacity,1))}.text-teal-300{--tw-text-opacity:1;color:rgb(94 234 212/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-500::-moz-placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.placeholder-slate-500::placeholder{--tw-placeholder-opacity:1;color:rgb(100 116 139/var(--tw-placeholder-opacity,1))}.opacity-0{opacity:0}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-inner{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-inner{--tw-shadow:inset 0 2px 4px 0 rgba(0,0,0,.05);--tw-shadow-colored:inset 0 2px 4px 0 var(--tw-shadow-color)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-lg,.shadow-xl{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color),0 8px 10px -6px var(--tw-shadow-color)}.shadow-black\/20{--tw-shadow-color:rgba(0,0,0,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-black\/40{--tw-shadow-color:rgba(0,0,0,.4);--tw-shadow:var(--tw-shadow-colored)}.shadow-black\/50{--tw-shadow-color:rgba(0,0,0,.5);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/20{--tw-shadow-color:rgba(99,102,241,.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-indigo-500\/25{--tw-shadow-color:rgba(99,102,241,.25);--tw-shadow:var(--tw-shadow-colored)}.outline{outline-style:solid}.filter{filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,-webkit-backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter,-webkit-backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(.4,0,.2,1);transition-duration:.15s}.duration-200{transition-duration:.2s}.selection\:bg-indigo-500\/30 ::-moz-selection{background-color:rgba(99,102,241,.3)}.selection\:bg-indigo-500\/30 ::selection{background-color:rgba(99,102,241,.3)}.selection\:text-indigo-200 ::-moz-selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.selection\:text-indigo-200 ::selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.selection\:bg-indigo-500\/30::-moz-selection{background-color:rgba(99,102,241,.3)}.selection\:bg-indigo-500\/30::selection{background-color:rgba(99,102,241,.3)}.selection\:text-indigo-200::-moz-selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.selection\:text-indigo-200::selection{--tw-text-opacity:1;color:rgb(199 210 254/var(--tw-text-opacity,1))}.backdrop\:bg-black\/70::backdrop{background-color:rgba(0,0,0,.7)}.hover\:border-cyan-500\/60:hover{border-color:rgba(6,182,212,.6)}.hover\:border-indigo-500\/50:hover{border-color:rgba(99,102,241,.5)}.hover\:border-indigo-500\/60:hover{border-color:rgba(99,102,241,.6)}.hover\:border-rose-500\/60:hover{border-color:rgba(244,63,94,.6)}.hover\:border-sky-500\/60:hover{border-color:rgba(14,165,233,.6)}.hover\:border-slate-500:hover{--tw-border-opacity:1;border-color:rgb(100 116 139/var(--tw-border-opacity,1))}.hover\:border-slate-600:hover{--tw-border-opacity:1;border-color:rgb(71 85 105/var(--tw-border-opacity,1))}.hover\:bg-amber-500\/25:hover{background-color:rgba(245,158,11,.25)}.hover\:bg-cyan-500\/10:hover{background-color:rgba(6,182,212,.1)}.hover\:bg-elevated:hover{--tw-bg-opacity:1;background-color:rgb(23 28 43/var(--tw-bg-opacity,1))}.hover\:bg-indigo-400:hover{--tw-bg-opacity:1;background-color:rgb(129 140 248/var(--tw-bg-opacity,1))}.hover\:bg-indigo-500\/10:hover{background-color:rgba(99,102,241,.1)}.hover\:bg-rose-500\/10:hover{background-color:rgba(244,63,94,.1)}.hover\:bg-rose-500\/15:hover{background-color:rgba(244,63,94,.15)}.hover\:bg-sky-500\/10:hover{background-color:rgba(14,165,233,.1)}.hover\:text-indigo-300:hover{--tw-text-opacity:1;color:rgb(165 180 252/var(--tw-text-opacity,1))}.hover\:text-rose-300:hover{--tw-text-opacity:1;color:rgb(253 164 175/var(--tw-text-opacity,1))}.hover\:text-slate-200:hover{--tw-text-opacity:1;color:rgb(226 232 240/var(--tw-text-opacity,1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241/var(--tw-border-opacity,1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.focus\:ring-2:focus{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.focus\:ring-indigo-400\/50:focus{--tw-ring-color:rgba(129,140,248,.5)}.focus\:ring-indigo-500\/25:focus{--tw-ring-color:rgba(99,102,241,.25)}.focus\:ring-indigo-500\/40:focus{--tw-ring-color:rgba(99,102,241,.4)}.active\:scale-\[0\.99\]:active{--tw-scale-x:0.99;--tw-scale-y:0.99;transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.disabled\:cursor-not-allowed:disabled{cursor:not-allowed}.disabled\:opacity-40:disabled{opacity:.4}@media (min-width:640px){.sm\:block{display:block}.sm\:inline{display:inline}.sm\:grid-cols-5{grid-template-columns:repeat(5,minmax(0,1fr))}.sm\:grid-cols-6{grid-template-columns:repeat(6,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:items-center{align-items:center}.sm\:p-4{padding:1rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}@media (min-width:1024px){.lg\:col-span-4{grid-column:span 4/span 4}.lg\:col-span-8{grid-column:span 8/span 8}.lg\:max-h-\[calc\(100vh-7rem\)\]{max-height:calc(100vh - 7rem)}.lg\:grid-cols-12{grid-template-columns:repeat(12,minmax(0,1fr))}.lg\:px-8{padding-left:2rem;padding-right:2rem}}body{color-scheme:dark}</style>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      background-color: #090b10;
+      color: #f1f5f9;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+    .ambient-glow {
+      background:
+        radial-gradient(60% 40% at 50% -10%, rgba(99, 102, 241, 0.16), transparent 70%),
+        radial-gradient(40% 30% at 90% 10%, rgba(34, 211, 238, 0.08), transparent 65%);
+    }
+    .scrollbar-thin::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb {
+      background: #283148;
+      border-radius: 9999px;
+    }
+    .scrollbar-thin::-webkit-scrollbar-thumb:hover {
+      background: #3a4766;
+    }
+    video:focus {
+      outline: none;
+    }
+  </style>
+</head>
+<body class="min-h-screen ambient-glow antialiased selection:bg-indigo-500/30 selection:text-indigo-200">
+  <div class="mx-auto flex min-h-screen max-w-7xl flex-col px-4 py-4 sm:px-6 lg:px-8">
+
+    <!-- Header -->
+    <header class="flex items-center justify-between gap-3 border-b border-borderline/70 pb-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-500 to-cyan-400 shadow-lg shadow-indigo-500/20">
+          <i data-icon="play" class="h-4 w-4 fill-white text-white ml-0.5"></i>
+        </div>
+        <div class="min-w-0">
+          <h1 class="truncate text-base font-semibold tracking-tight text-white sm:text-lg">OmniPlay</h1>
+          <p class="hidden truncate text-xs text-slate-400 sm:block">Universal video &amp; stream player</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="headerStatusBadge" class="inline-flex items-center gap-1.5 rounded-full border border-borderline bg-surface px-2.5 py-1 text-xs font-medium text-slate-300">
+          <span class="h-1.5 w-1.5 rounded-full bg-slate-500" id="headerStatusDot"></span>
+          <span id="headerStatusText">Ready</span>
+        </span>
+        <button id="resetPlayerBtn" type="button" class="hidden items-center gap-1.5 rounded-lg border border-borderline bg-surface px-2.5 py-1.5 text-xs font-medium text-slate-300 transition hover:border-slate-600 hover:bg-elevated hover:text-white" title="Reset player">
+          <i data-icon="rotate-ccw" class="h-3.5 w-3.5"></i>
+          <span class="hidden sm:inline">Reset</span>
+        </button>
+      </div>
+    </header>
+
+    <nav class="mt-3 flex flex-wrap gap-1 text-xs font-semibold text-slate-400" aria-label="Main"><button type="button" data-nav="home" class="shrink-0 rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-white">Home</button><button type="button" data-nav="player" class="shrink-0 rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-white">Player</button><button type="button" data-nav="downloads" class="shrink-0 rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-white">Downloads <span id="navBadge" class="text-indigo-300"></span></button><button type="button" data-nav="history" class="shrink-0 rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-white">History</button><button type="button" data-nav="queue" class="shrink-0 rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-white">Queue</button><button type="button" data-nav="settings" class="shrink-0 rounded-lg px-3 py-1.5 hover:bg-elevated hover:text-white">Settings</button></nav>
+
+    <!-- Main Layout -->
+    <main id="viewMain" class="mt-4 grid flex-1 grid-cols-1 gap-6 lg:grid-cols-12">
+
+      <!-- Left Column: URL Input + Player + Demos -->
+      <section class="flex flex-col gap-4 lg:col-span-8 min-w-0">
+
+        <!-- URL Input Bar -->
+        <div class="rounded-2xl border border-borderline bg-surface/90 p-3 shadow-xl shadow-black/20 backdrop-blur sm:p-4">
+          <form id="urlForm" class="flex flex-col gap-2.5 sm:flex-row sm:items-center" novalidate>
+            <div class="relative flex flex-1 items-center">
+              <i data-icon="link-2" class="pointer-events-none absolute left-3.5 h-4 w-4 text-slate-400"></i>
+              <input
+                id="urlInput"
+                type="text"
+                inputmode="url"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Paste almost any video link, page or embed code" aria-label="Video URL"
+                class="w-full rounded-xl border border-borderline bg-canvas/80 py-2.5 pl-10 pr-20 text-sm text-white placeholder-slate-500 transition focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/25"
+              />
+              <div class="absolute right-2 flex items-center gap-1">
+                <button
+                  id="clearInputBtn"
+                  type="button"
+                  class="hidden rounded-md p-1.5 text-slate-400 transition hover:bg-elevated hover:text-white"
+                  title="Clear URL"
+                  aria-label="Clear URL"
+                >
+                  <i data-icon="x" class="h-3.5 w-3.5"></i>
+                </button>
+                <button
+                  id="pasteBtn"
+                  type="button"
+                  class="rounded-md p-1.5 text-slate-400 transition hover:bg-elevated hover:text-indigo-300"
+                  title="Paste from clipboard"
+                  aria-label="Paste from clipboard"
+                >
+                  <i data-icon="clipboard-paste" class="h-4 w-4"></i>
+                </button>
+              </div>
+            </div>
+            <button
+              id="loadBtn"
+              type="submit"
+              class="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-indigo-500 px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-indigo-500/25 transition hover:bg-indigo-400 active:scale-[0.99] focus:outline-none focus:ring-2 focus:ring-indigo-400/50"
+            >
+              <i data-icon="play-circle" class="h-4 w-4"></i>
+              <span>Play</span>
+            </button>
+          </form>
+
+          <!-- Inline Validation / Status Banner -->
+          <div id="inputFeedback" class="mt-2.5 hidden items-start gap-2 rounded-lg border px-3 py-2 text-xs"></div>
+
+          <!-- Quick Demo Pills -->
+          <div class="mt-3 flex flex-wrap items-center gap-2">
+            <span class="text-[11px] font-medium uppercase tracking-wider text-slate-500">Try demo:</span>
+            <button type="button" data-demo-url="https://dash.akamaized.net/akamai/bbb_30fps/bbb_30fps.mpd" data-demo-title="Big Buck Bunny (DASH)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white">Akamai · DASH</button>
+            <button type="button" data-demo-url="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" data-demo-title="Flower (WebM)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white">Flower · WebM</button>
+            <button type="button" data-demo-url="https://archive.org/details/BigBuckBunny_124" data-demo-title="Big Buck Bunny (Archive)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 hover:text-white">Internet Archive</button>
+            
+            <button type="button" data-demo-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4" data-demo-title="Big Buck Bunny (MP4)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-indigo-500/60 hover:bg-indigo-500/10 hover:text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Big Buck Bunny · MP4
+            </button>
+            <button type="button" data-demo-url="https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8" data-demo-title="Mux Test Stream (HLS)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-cyan-500/60 hover:bg-cyan-500/10 hover:text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-cyan-400"></span>
+              Mux Stream · HLS
+            </button>
+            <button type="button" data-demo-url="https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/TearsOfSteel.mp4" data-demo-title="Tears of Steel (MP4)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-indigo-500/60 hover:bg-indigo-500/10 hover:text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+              Tears of Steel · MP4
+            </button>
+            <button type="button" data-demo-url="https://www.youtube.com/watch?v=aqz-KE-bpKQ" data-demo-title="Big Buck Bunny 4K (YouTube)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-rose-500/60 hover:bg-rose-500/10 hover:text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-rose-400"></span>
+              YouTube 4K
+            </button>
+            <button type="button" data-demo-url="https://vimeo.com/1084537" data-demo-title="Big Buck Bunny (Vimeo)" class="demo-btn inline-flex items-center gap-1.5 rounded-full border border-borderline bg-canvas/70 px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-sky-500/60 hover:bg-sky-500/10 hover:text-white">
+              <span class="h-1.5 w-1.5 rounded-full bg-sky-400"></span>
+              Vimeo
+            </button>
+          </div>
+        </div>
+
+        <details class="rounded-xl border border-borderline bg-surface/60 px-3 py-2 text-xs text-slate-400"><summary class="cursor-pointer font-medium text-slate-300">Site blocks inspection? Paste its page source</summary>
+          <p class="mt-2">Put the page address in the box above, open the page, view its source (Ctrl+U / ⌘⌥U), copy it here. It is read locally and never executed.</p>
+          <textarea id="pageSource" rows="3" class="mt-2 w-full rounded-lg border border-borderline bg-canvas p-2 font-mono text-[11px] text-slate-300" aria-label="Page source"></textarea>
+          <button id="inspectBtn" type="button" class="mt-1 rounded-lg bg-indigo-500 px-3 py-1.5 font-semibold text-white">Inspect source</button></details>
+
+        <!-- Video Stage -->
+        <div class="overflow-hidden rounded-2xl border border-borderline bg-black shadow-2xl shadow-black/40">
+          <div id="playerStage" class="relative aspect-video w-full bg-[#06080d]">
+
+            <!-- Empty / Welcome State -->
+            <div id="emptyState" class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center">
+              <div class="mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-indigo-500/20 bg-indigo-500/10 shadow-inner">
+                <i data-icon="clapperboard" class="h-8 w-8 text-indigo-400"></i>
+              </div>
+              <h2 class="text-lg font-semibold text-white sm:text-xl">Paste a link to start watching</h2>
+              <p class="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
+                Auto-detects direct video files, adaptive HLS streams, and popular video platforms. Try one of the demos above or drop in any URL.
+              </p>
+              <div class="mt-5 flex flex-wrap justify-center gap-1.5">
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">.mp4 / .webm / .ogg / .mov</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-cyan-300">.m3u8 HLS</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">YouTube</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">Vimeo</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">Dailymotion</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">Twitch</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">Loom</span>
+                <span class="rounded-md border border-borderline bg-surface/80 px-2 py-0.5 text-[11px] font-medium text-slate-300">Wistia</span>
+              </div>
+            </div>
+
+            <!-- HTML5 / HLS Video Element -->
+            <video
+              id="videoElement"
+              class="hidden h-full w-full bg-black"
+              controls
+              playsinline
+              preload="metadata"
+            ></video>
+
+            <!-- Iframe Embed Element -->
+            <iframe
+              id="iframeElement"
+              class="hidden h-full w-full border-0 bg-black"
+              allow="autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; gyroscope; accelerometer"
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Embedded video player"
+            ></iframe>
+
+            <!-- Loading Spinner Overlay -->
+            <div id="loadingOverlay" class="pointer-events-none absolute inset-0 hidden flex-col items-center justify-center bg-black/65 backdrop-blur-sm">
+              <div class="h-10 w-10 animate-spin rounded-full border-2 border-indigo-500/30 border-t-indigo-400"></div>
+              <p id="loadingText" class="mt-3 text-xs font-medium text-slate-300">Loading video…</p>
+            </div>
+
+            <!-- Playback Error Overlay -->
+            <div id="errorOverlay" class="absolute inset-0 hidden flex-col items-center justify-center bg-[#090b10]/95 px-6 text-center backdrop-blur-sm">
+              <div class="mb-3 flex h-12 w-12 items-center justify-center rounded-xl border border-rose-500/30 bg-rose-500/10">
+                <i data-icon="alert-triangle" class="h-6 w-6 text-rose-400"></i>
+              </div>
+              <h3 id="errorTitle" class="text-base font-semibold text-white">Unable to play this video</h3>
+              <p id="errorMessage" class="mt-1.5 max-w-md text-xs leading-relaxed text-slate-400 sm:text-sm">
+                The source could not be loaded. It may be unavailable, block cross-origin playback, or use an unsupported codec.
+              </p>
+              <div class="mt-5 flex flex-wrap justify-center gap-2.5">
+                <button id="retryPlaybackBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-indigo-400">
+                  <i data-icon="refresh-cw" class="h-3.5 w-3.5"></i>
+                  Retry
+                </button>
+                <a id="errorOpenTabBtn" href="about:blank" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-surface px-3.5 py-2 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:bg-elevated">
+                  <i data-icon="external-link" class="h-3.5 w-3.5"></i>
+                  Open in new tab
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Active Video Metadata & Companion Controls Bar -->
+          <div id="playerToolbar" class="hidden flex-col gap-3 border-t border-borderline bg-surface/95 px-4 py-3">
+            <!-- Embed / Fallback Notice (shown for arbitrary URLs or Twitch) -->
+            <div id="embedNotice" class="hidden flex-col items-start justify-between gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3 py-2 text-xs text-amber-200 sm:flex-row sm:items-center">
+              <div class="flex items-start gap-2">
+                <i data-icon="info" class="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-400"></i>
+                <p id="embedNoticeText" class="leading-relaxed">
+                  Some websites block third-party embedding (via X-Frame-Options or CSP) or require CORS permissions. If the frame stays blank, open it directly.
+                </p>
+              </div>
+              <a id="noticeOpenTabBtn" href="about:blank" target="_blank" rel="noopener noreferrer" class="inline-flex shrink-0 items-center gap-1 rounded-lg border border-amber-400/30 bg-amber-500/15 px-2.5 py-1 text-[11px] font-semibold text-amber-100 transition hover:bg-amber-500/25">
+                Open in new tab
+                <i data-icon="external-link" class="h-3 w-3"></i>
+              </a>
+            </div>
+
+            <!-- Top Row: Title + Badge + Quick Actions -->
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2">
+                  <span id="sourceBadge" class="inline-flex shrink-0 items-center rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide"></span>
+                  <h2 id="activeTitle" class="truncate text-sm font-semibold text-white"></h2>
+                </div>
+                <p id="activeMeta" class="mt-0.5 truncate text-xs text-slate-400"></p>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-1.5">
+                <button id="downloadBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400"><i data-icon="download" class="h-3.5 w-3.5"></i>Download</button>
+                <button id="tryNextBtn" type="button" class="rounded-lg border border-borderline bg-elevated px-2.5 py-1.5 text-xs font-medium text-slate-200">Try another method</button>
+                <button id="prevBtn" type="button" class="rounded-lg border border-borderline bg-elevated px-2 py-1.5 text-xs" title="Previous in queue" aria-label="Previous">⏮</button>
+                <button id="nextBtn" type="button" class="rounded-lg border border-borderline bg-elevated px-2 py-1.5 text-xs" title="Next in queue" aria-label="Next">⏭</button>
+                <button id="saveToQueueBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-indigo-500/50 hover:text-white" title="Add to queue">
+                  <i data-icon="list-plus" class="h-3.5 w-3.5"></i>
+                  <span id="saveToQueueLabel">Queue</span>
+                </button>
+                <button id="copyUrlBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white" title="Copy URL">
+                  <i data-icon="copy" class="h-3.5 w-3.5"></i>
+                  <span class="hidden sm:inline">Copy</span>
+                </button>
+                <a id="openTabBtn" href="about:blank" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-2.5 py-1.5 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white" title="Open original link in new tab">
+                  <i data-icon="external-link" class="h-3.5 w-3.5"></i>
+                  <span class="hidden sm:inline">Open tab</span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Native/HLS Enhanced Controls Row -->
+            <div id="nativeControlsRow" class="hidden flex-wrap items-center justify-between gap-2 border-t border-borderline/60 pt-2.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <!-- Playback Speed -->
+                <label class="flex items-center gap-1.5 text-xs text-slate-400">
+                  <i data-icon="gauge" class="h-3.5 w-3.5"></i>
+                  <select id="speedSelect" class="rounded-lg border border-borderline bg-canvas px-2 py-1 text-xs font-medium text-slate-200 focus:border-indigo-500 focus:outline-none">
+                    <option value="0.25">0.25×</option><option value="0.5">0.5×</option>
+                    <option value="0.75">0.75×</option>
+                    <option value="1" selected>1× Normal</option>
+                    <option value="1.25">1.25×</option>
+                    <option value="1.5">1.5×</option><option value="1.75">1.75×</option><option value="2">2×</option>
+                  </select>
+                </label>
+
+                <label id="qualityControlWrap" class="hidden items-center gap-1.5 text-xs text-slate-400">Quality <select id="qualitySelect" class="rounded-lg border border-cyan-500/30 bg-canvas px-2 py-1 text-xs text-cyan-200"></select><span id="qualityNow"></span></label>
+                <label id="audioWrap" class="hidden items-center gap-1.5 text-xs text-slate-400">Audio <select id="audioSelect" class="rounded-lg border border-borderline bg-canvas px-2 py-1 text-xs text-slate-200"></select></label>
+                <select id="subSelect" aria-label="Subtitles" class="rounded-lg border border-borderline bg-canvas px-2 py-1 text-xs text-slate-200"></select>
+                <label class="cursor-pointer rounded-lg border border-borderline bg-canvas px-2.5 py-1 text-xs text-slate-300">Add SRT/VTT<input id="subFile" type="file" accept=".srt,.vtt" class="sr-only"></label>
+                <button id="subEarlier" type="button" class="rounded-lg border border-borderline bg-canvas px-2 py-1 text-xs" title="Subtitles 0.5s earlier">CC −</button>
+                <button id="subLater" type="button" class="rounded-lg border border-borderline bg-canvas px-2 py-1 text-xs" title="Subtitles 0.5s later">CC +</button>
+
+                <!-- Loop Toggle -->
+                <button id="loopToggleBtn" type="button" class="inline-flex items-center gap-1 rounded-lg border border-borderline bg-canvas px-2.5 py-1 text-xs font-medium text-slate-300 transition hover:border-slate-500 hover:text-white" title="Toggle loop">
+                  <i data-icon="repeat" class="h-3.5 w-3.5"></i>
+                  Loop
+                </button>
+              </div>
+
+              <div class="flex items-center gap-1.5">
+                <button id="pipBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-canvas px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white disabled:cursor-not-allowed disabled:opacity-40" title="Picture-in-Picture">
+                  <i data-icon="picture-in-picture-2" class="h-3.5 w-3.5"></i>
+                  <span class="hidden sm:inline">PiP</span>
+                </button>
+                <button id="fullscreenBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-canvas px-2.5 py-1 text-xs font-medium text-slate-200 transition hover:border-slate-500 hover:text-white" title="Fullscreen">
+                  <i data-icon="maximize-2" class="h-3.5 w-3.5"></i>
+                  <span class="hidden sm:inline">Fullscreen</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      <details id="traceBox" class="hidden rounded-xl border border-borderline bg-surface/60 px-3 py-2 text-xs text-slate-400"><summary class="cursor-pointer font-medium text-slate-300">What OmniPlay tried</summary><ol id="traceList" class="mt-2 list-decimal space-y-1 pl-4"></ol><p class="mt-2">Shortcuts: Space/K play · J/L ±10s · arrows seek and volume · M mute · F fullscreen · P PiP · R loop · C subtitles · N/B next and previous.</p></details>
+        <div id="feedBox" class="hidden rounded-xl border border-borderline bg-surface/60 p-3 text-xs"><p class="font-semibold">Episodes in this feed</p><ul id="feedList" class="mt-1 max-h-48 overflow-y-auto"></ul></div>
+        <div id="homePanel" class="rounded-xl border border-borderline bg-surface/60 p-3 text-xs text-slate-400">
+          <details><summary class="cursor-pointer font-medium text-slate-300">Compatibility registry</summary><p class="mt-2">What each integration is designed to do. It is not proof that a given video works today. Any other site goes through the generic adapter.</p><div class="mt-2 overflow-x-auto"><table class="min-w-[900px] text-left text-[11px]"><thead><tr><th class="px-2">Platform</th><th class="px-2">Domain</th><th class="px-2">Method</th><th class="px-2">Formats</th><th class="px-2">Quality</th><th class="px-2">Subtitles</th><th class="px-2">Download</th><th class="px-2">Sign-in</th><th class="px-2">Limits</th></tr></thead><tbody id="registryBody"></tbody></table></div></details>
+          <details class="mt-2"><summary class="cursor-pointer font-medium text-slate-300">20 discovery methods</summary><ol id="methodList" class="mt-2 list-decimal pl-5"></ol></details></div>
+      </section>
+
+      <!-- diagnostics -->
+      <!-- Right Column: History & Queue Sidebar -->
+      <aside id="sidebar" class="flex flex-col rounded-2xl border border-borderline bg-surface/90 shadow-xl shadow-black/20 lg:col-span-4 min-w-0 lg:max-h-[calc(100vh-7rem)]">
+        <!-- Tabs -->
+        <div class="flex items-center justify-between border-b border-borderline px-3 pt-3">
+          <div class="flex gap-1" role="tablist">
+            <button
+              id="tabHistory"
+              type="button"
+              role="tab"
+              aria-selected="true"
+              class="inline-flex items-center gap-1.5 border-b-2 border-indigo-500 px-3 pb-2.5 text-xs font-semibold text-white transition"
+            >
+              <i data-icon="history" class="h-3.5 w-3.5"></i>
+              Recent
+              <span id="historyCount" class="rounded-full bg-indigo-500/20 px-1.5 py-0.5 text-[10px] font-semibold text-indigo-300">0</span>
+            </button>
+            <button
+              id="tabQueue"
+              type="button"
+              role="tab"
+              aria-selected="false"
+              class="inline-flex items-center gap-1.5 border-b-2 border-transparent px-3 pb-2.5 text-xs font-semibold text-slate-400 transition hover:text-slate-200"
+            >
+              <i data-icon="list-video" class="h-3.5 w-3.5"></i>
+              Queue
+              <span id="queueCount" class="rounded-full bg-elevated px-1.5 py-0.5 text-[10px] font-semibold text-slate-400">0</span>
+            </button>
+          </div>
+
+          <button
+            id="clearListBtn"
+            type="button"
+            class="mb-2 hidden rounded-md px-2 py-1 text-[11px] font-medium text-slate-400 transition hover:bg-rose-500/15 hover:text-rose-300"
+          >
+            Clear
+          </button>
+        </div>
+
+        <!-- Autoplay Next Option (shown on Queue tab) -->
+        <div id="queueOptionsBar" class="hidden items-center justify-between border-b border-borderline/70 px-4 py-2 text-xs">
+          <label class="flex cursor-pointer items-center gap-2 text-slate-300 select-none">
+            <input id="autoplayQueueToggle" type="checkbox" class="h-3.5 w-3.5 rounded border-borderline bg-canvas text-indigo-500 focus:ring-indigo-500/40" />
+            <span>Auto-play next item</span>
+          </label>
+        </div>
+
+        <!-- List Container -->
+        <div id="listContainer" class="scrollbar-thin flex-1 overflow-y-auto p-3 space-y-2 min-h-[220px]">
+          <!-- Rendered dynamically -->
+        </div>
+
+        <!-- Footer Tip -->
+        <div class="border-t border-borderline/70 px-4 py-2.5 text-[11px] text-slate-500">
+          Saved locally in your browser. Click any item to replay it immediately.
+        </div>
+      </aside>
+    </main>
+    <section id="viewDownloads" class="mt-4 hidden space-y-3">
+      <div id="dlStats" class="grid grid-cols-3 gap-2 sm:grid-cols-6"></div>
+      <div class="flex flex-wrap items-center gap-1 text-xs"><button type="button" data-filter="all" class="rounded-lg border border-borderline px-3 py-1.5">All</button><button type="button" data-filter="downloading" class="rounded-lg border border-borderline px-3 py-1.5">Downloading</button><button type="button" data-filter="paused" class="rounded-lg border border-borderline px-3 py-1.5">Paused</button><button type="button" data-filter="completed" class="rounded-lg border border-borderline px-3 py-1.5">Completed</button><button type="button" data-filter="failed" class="rounded-lg border border-borderline px-3 py-1.5">Failed</button><button type="button" data-filter="library" class="rounded-lg border border-borderline px-3 py-1.5">Offline Library</button></div>
+      <div class="flex flex-wrap items-center gap-2 text-xs"><input id="dlSearch" placeholder="Search downloads" aria-label="Search downloads" class="rounded-lg border border-borderline bg-canvas px-3 py-1.5"><select id="dlSort" aria-label="Sort" class="rounded-lg border border-borderline bg-canvas px-2 py-1.5"><option value="new">Newest</option><option value="old">Oldest</option><option value="name">Title</option><option value="size">Size</option></select><button id="dlRemoveSel" type="button" class="rounded-lg border border-borderline px-3 py-1.5 disabled:opacity-40">Remove selected</button><span id="dlSelected" class="text-slate-400"></span></div>
+      <div id="dlList" class="space-y-2"></div>
+      <div id="storageBox" class="rounded-2xl border border-borderline bg-surface/90 p-4"></div>
+    </section>
+    <section id="viewSettings" class="mt-4 hidden max-w-xl"><div id="settingsBody" class="space-y-3 rounded-2xl border border-borderline bg-surface/90 p-4 text-sm"></div></section>
+  </div>
+
+  <dialog id="modal" class="w-[min(92vw,28rem)] rounded-2xl border border-borderline bg-surface p-4 text-slate-100 backdrop:bg-black/70"></dialog>
+  <!-- Toast Container -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 left-1/2 z-50 -translate-x-1/2 translate-y-3 rounded-xl border border-borderline bg-elevated/95 px-4 py-2 text-xs font-medium text-white opacity-0 shadow-2xl shadow-black/50 backdrop-blur transition-all duration-200"></div>
+
+  <script>
+(() => {
+'use strict';
+const ICONS = {"play":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <polygon points=\"6 3 20 12 6 21 6 3\" /> </svg>","rotate-ccw":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> </svg>","link-2":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M9 17H7A5 5 0 0 1 7 7h2\" /> <path d=\"M15 7h2a5 5 0 1 1 0 10h-2\" /> <line x1=\"8\" x2=\"16\" y1=\"12\" y2=\"12\" /> </svg>","x":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" /> </svg>","clipboard-paste":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 2H9a1 1 0 0 0-1 1v2c0 .6.4 1 1 1h6c.6 0 1-.4 1-1V3c0-.6-.4-1-1-1Z\" /> <path d=\"M8 4H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2M16 4h2a2 2 0 0 1 2 2v2M11 14h10\" /> <path d=\"m17 10 4 4-4 4\" /> </svg>","play-circle":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <polygon points=\"10 8 16 12 10 16 10 8\" /> </svg>","clapperboard":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3Z\" /> <path d=\"m6.2 5.3 3.1 3.9\" /> <path d=\"m12.4 3.4 3.1 4\" /> <path d=\"M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z\" /> </svg>","alert-triangle":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\" /> <path d=\"M12 9v4\" /> <path d=\"M12 17h.01\" /> </svg>","refresh-cw":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\" /> <path d=\"M21 3v5h-5\" /> <path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\" /> <path d=\"M8 16H3v5\" /> </svg>","external-link":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M15 3h6v6\" /> <path d=\"M10 14 21 3\" /> <path d=\"M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6\" /> </svg>","info":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" /> </svg>","download":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\" /> <polyline points=\"7 10 12 15 17 10\" /> <line x1=\"12\" x2=\"12\" y1=\"15\" y2=\"3\" /> </svg>","list-plus":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M11 12H3\" /> <path d=\"M16 6H3\" /> <path d=\"M16 18H3\" /> <path d=\"M18 9v6\" /> <path d=\"M21 12h-6\" /> </svg>","copy":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\" /> <path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\" /> </svg>","gauge":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m12 14 4-4\" /> <path d=\"M3.34 19a10 10 0 1 1 17.32 0\" /> </svg>","repeat":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m17 2 4 4-4 4\" /> <path d=\"M3 11v-1a4 4 0 0 1 4-4h14\" /> <path d=\"m7 22-4-4 4-4\" /> <path d=\"M21 13v1a4 4 0 0 1-4 4H3\" /> </svg>","picture-in-picture-2":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M21 9V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v10c0 1.1.9 2 2 2h4\" /> <rect width=\"10\" height=\"7\" x=\"12\" y=\"13\" rx=\"2\" /> </svg>","maximize-2":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <polyline points=\"15 3 21 3 21 9\" /> <polyline points=\"9 21 3 21 3 15\" /> <line x1=\"21\" x2=\"14\" y1=\"3\" y2=\"10\" /> <line x1=\"3\" x2=\"10\" y1=\"21\" y2=\"14\" /> </svg>","history":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" /> <path d=\"M12 7v5l4 2\" /> </svg>","list-video":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M12 12H3\" /> <path d=\"M16 6H3\" /> <path d=\"M12 18H3\" /> <path d=\"m16 12 5 3-5 3v-6Z\" /> </svg>","pause":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <rect x=\"14\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /> <rect x=\"6\" y=\"4\" width=\"4\" height=\"16\" rx=\"1\" /> </svg>","trash-2":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"M3 6h18\" /> <path d=\"M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6\" /> <path d=\"M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2\" /> <line x1=\"10\" x2=\"10\" y1=\"11\" y2=\"17\" /> <line x1=\"14\" x2=\"14\" y1=\"11\" y2=\"17\" /> </svg>","chevron-up":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m18 15-6-6-6 6\" /> </svg>","chevron-down":"<svg class=\"h-full w-full\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" > <path d=\"m6 9 6 6 6-6\" /> </svg>"};
+// ===== OmniPlayCore: utilities, safe DOM, settings =====
+const $ = (id) => document.getElementById(id);
+function h(tag, props = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k in el && k !== 'list') el[k] = v;
+    else el.setAttribute(k, v);
+  }
+  el.append(...kids.flat().filter((c) => c != null && c !== false));
+  return el;
+}
+function icon(name, cls = 'h-4 w-4') {
+  const s = document.createElement('span');
+  s.className = 'inline-flex shrink-0 ' + cls;
+  s.setAttribute('aria-hidden', 'true');
+  s.innerHTML = ICONS[name] || ''; // build-time constant SVG only
+  return s;
+}
+const Store = {
+  get(key, fallback) { try { const r = localStorage.getItem(key); return r ? JSON.parse(r) : fallback; } catch { return fallback; } },
+  set(key, v) { try { localStorage.setItem(key, JSON.stringify(v)); } catch { /* quota or blocked */ } },
+};
+const DEFAULTS = { autoplay: true, watchQ: 'auto', dlQ: 'ask', capToPlayer: false, concurrency: 2, subLang: '', autoResume: false, cleanFailed: false, cleanWatched: false, speed: 1, volume: 1, muted: false };
+const Settings = Object.assign({}, DEFAULTS, Store.get('omniplay_settings_v2', {}));
+function setSetting(k, v) { Settings[k] = v; Store.set('omniplay_settings_v2', Settings); }
+const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+const isWeb = (u) => /^https?:$/.test(u.protocol);
+function absUrl(ref, base) { try { const u = new URL(ref, base); return isWeb(u) ? u.href : null; } catch { return null; } }
+function fmtBytes(n) {
+  if (n == null || !Number.isFinite(n)) return 'Unknown';
+  if (n < 1024) return n + ' B';
+  const u = ['KB', 'MB', 'GB', 'TB']; let i = -1;
+  do { n /= 1024; i++; } while (n >= 1024 && i < u.length - 1);
+  return n.toFixed(n < 10 ? 2 : 1) + ' ' + u[i];
+}
+function fmtTime(s) {
+  if (!Number.isFinite(s) || s < 0) return '';
+  const hh = Math.floor(s / 3600), m = Math.floor((s % 3600) / 60), x = String(Math.floor(s % 60)).padStart(2, '0');
+  return hh ? `${hh}:${String(m).padStart(2, '0')}:${x}` : `${m}:${x}`;
+}
+let toastTimer;
+function toast(msg) {
+  const t = $('toast'); t.textContent = msg; t.classList.remove('opacity-0');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => t.classList.add('opacity-0'), 2800);
+}
+async function fetchT(url, opts = {}, ms = 9000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { return await fetch(url, { credentials: 'omit', ...opts, signal: c.signal }); } finally { clearTimeout(t); }
+}
+async function getJson(url) { const r = await fetchT(url); if (!r.ok) throw new HttpError(r.status); return r.json(); }
+class HttpError extends Error { constructor(status) { super('HTTP ' + status); this.status = status; } }
+
+// Lazy library loader. Keeps a copy in CacheStorage so offline playback still has it.
+const LIBS = {
+  hls: ['https://cdn.jsdelivr.net/npm/hls.js@1.7.4/dist/hls.min.js', () => window.Hls],
+  dash: ['https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/umd/dash.all.min.js', () => window.dashjs],
+  youtube: ['https://www.youtube.com/iframe_api', () => window.YT && window.YT.Player, true],
+  vimeo: ['https://player.vimeo.com/api/player.js', () => window.Vimeo, true],
+};
+const libPromises = {};
+function addScript(src) {
+  return new Promise((res, rej) => { const s = h('script', { src, onload: res, onerror: () => { s.remove(); rej(new Error('Library failed to load')); } }); document.head.append(s); });
+}
+function loadLib(name) {
+  const [url, probe, noCache] = LIBS[name];
+  if (probe()) return Promise.resolve(probe());
+  return libPromises[name] ||= (async () => {
+    if (!noCache && 'caches' in window) {
+      try {
+        const cache = await caches.open('omniplay-lib-v2');
+        let res = await cache.match(url);
+        if (!res) { const n = await fetch(url); if (n.ok) { await cache.put(url, n.clone()); res = n; } }
+        if (res) { const b = URL.createObjectURL(new Blob([await res.text()], { type: 'text/javascript' })); await addScript(b); URL.revokeObjectURL(b); }
+      } catch { /* fall through to a plain script tag */ }
+    }
+    if (!probe()) await addScript(url);
+    for (let i = 0; i < 100 && !probe(); i++) await new Promise((r) => setTimeout(r, 100));
+    if (!probe()) throw new Error('Library unavailable');
+    return probe();
+  })().catch((e) => { delete libPromises[name]; throw e; });
+}
+
+// ===== ErrorManager =====
+const ERRORS = {
+  invalid: ['Invalid URL', 'Enter an http:// or https:// video link.'],
+  offline: ['You are offline', 'Reconnect, or play something from the Offline Library.'],
+  network: ['Network failure or blocked request', 'The server could not be reached from this page. It may be down, or it may not allow cross-origin requests (CORS). The browser does not reveal which.'],
+  cors: ['CORS restriction', 'The server does not let other sites read this resource, so OmniPlay cannot inspect or download it.'],
+  format: ['Unsupported format or codec', 'This browser cannot decode the file, or the link does not return playable media.'],
+  decode: ['Decoding failed', 'The media is damaged or uses a codec this device cannot decode.'],
+  auth: ['Authentication required', 'The site refuses anonymous access. Watch it on the original website while signed in there.'],
+  expired: ['Link expired or forbidden', 'The server refused this media address. Signed links often expire; copy a fresh one.'],
+  missing: ['Video not found', 'The resource does not exist or was removed.'],
+  drm: ['DRM protected', 'This video is encrypted with content protection. OmniPlay does not bypass it; use the original website.'],
+  manifest: ['Invalid or missing manifest', 'The stream playlist could not be read.'],
+  embed: ['This website prevents external embedding', 'OmniPlay could not access a permitted playback route. You can open the original website instead.'],
+  browser: ['Browser not compatible', 'This browser lacks a feature needed for this stream.'],
+  storage: ['Storage limit reached', 'Free some space in Downloads and try again.'],
+  library: ['Player library unavailable', 'A playback library could not be loaded from its CDN. Check your connection or content blocker.'],
+};
+class OmniError extends Error { constructor(code, detail) { super(detail || ERRORS[code][1]); this.code = code; } }
+function classify(e) {
+  if (e instanceof OmniError) return e.code;
+  if (!navigator.onLine) return 'offline';
+  if (e?.name === 'QuotaExceededError') return 'storage';
+  if (e?.status === 401) return 'auth';
+  if (e?.status === 403 || e?.status === 410) return 'expired';
+  if (e?.status === 404) return 'missing';
+  return 'network';
+}
+
+// ===== StorageManager: IndexedDB (records), CacheStorage (stream segments), OPFS (file chunks) =====
+const DB = {
+  p: null, mem: new Map(),
+  open() {
+    return this.p ||= new Promise((res) => {
+      if (!window.indexedDB) return res(null);
+      let req; try { req = indexedDB.open('omniplay', 1); } catch { return res(null); }
+      req.onupgradeneeded = () => {
+        const d = req.result;
+        if (!d.objectStoreNames.contains('downloads')) d.createObjectStore('downloads', { keyPath: 'id' });
+        if (!d.objectStoreNames.contains('blobs')) d.createObjectStore('blobs');
+      };
+      req.onsuccess = () => { req.result.onversionchange = () => req.result.close(); res(req.result); };
+      req.onerror = req.onblocked = () => res(null);
+    });
+  },
+  async run(store, mode, fn) {
+    const d = await this.open();
+    if (!d) throw new OmniError('browser', 'IndexedDB is unavailable (private mode or blocked storage).');
+    return new Promise((res, rej) => {
+      const tx = d.transaction(store, mode), r = fn(tx.objectStore(store));
+      tx.oncomplete = () => res(r.result);
+      tx.onerror = tx.onabort = () => rej(tx.error || new Error('IndexedDB failed'));
+    });
+  },
+  all: () => DB.run('downloads', 'readonly', (s) => s.getAll()),
+  put: (rec) => DB.run('downloads', 'readwrite', (s) => s.put(rec)),
+  del: (id) => DB.run('downloads', 'readwrite', (s) => s.delete(id)),
+};
+const Blobs = {
+  root: null, checked: false,
+  async opfs() {
+    if (!this.checked) {
+      this.checked = true;
+      try {
+        const r = await (await navigator.storage.getDirectory()).getDirectoryHandle('omniplay', { create: true });
+        const f = await r.getFileHandle('.probe', { create: true });
+        const w = await f.createWritable(); await w.write('ok'); await w.close();
+        await r.removeEntry('.probe'); this.root = r;
+      } catch { this.root = null; }
+    }
+    return this.root;
+  },
+  cacheName: (id) => 'omniplay-media-v2-' + id,
+  cacheKey: (id, n) => `https://omniplay.invalid/${id}/${n}`,
+  // prefer: 'opfs' for progressive files, 'cache' for stream segments. Returns the store used.
+  async put(id, n, blob, prefer) {
+    if (prefer === 'cache' && window.caches) {
+      try { await (await caches.open(this.cacheName(id))).put(this.cacheKey(id, n), new Response(blob)); return 'cache'; }
+      catch (e) { if (e.name === 'QuotaExceededError') throw e; }
+    }
+    const root = await this.opfs();
+    if (root) {
+      const dir = await root.getDirectoryHandle(id, { create: true });
+      const w = await (await dir.getFileHandle(String(n), { create: true })).createWritable();
+      await w.write(blob); await w.close(); return 'opfs';
+    }
+    await DB.run('blobs', 'readwrite', (s) => s.put(blob, `${id}/${n}`)); return 'idb';
+  },
+  async get(id, n, where) {
+    try {
+      if (where === 'cache') { const r = await (await caches.open(this.cacheName(id))).match(this.cacheKey(id, n)); return r ? await r.blob() : null; }
+      if (where === 'opfs') return await (await (await (await this.opfs()).getDirectoryHandle(id)).getFileHandle(String(n))).getFile();
+      return (await DB.run('blobs', 'readonly', (s) => s.get(`${id}/${n}`))) || null;
+    } catch { return null; }
+  },
+  async remove(id) {
+    try { await caches.delete(this.cacheName(id)); } catch { /* unsupported */ }
+    try { await (await this.opfs())?.removeEntry(id, { recursive: true }); } catch { /* none */ }
+    try { await DB.run('blobs', 'readwrite', (s) => s.delete(IDBKeyRange.bound(id + '/', id + '/\uffff'))); } catch { /* none */ }
+  },
+  // Measured (not estimated from records) bytes per technology.
+  async usage() {
+    const out = { cache: null, opfs: null, idb: null, orphans: [] };
+    const ids = new Set();
+    try {
+      let n = 0;
+      for (const name of await caches.keys()) {
+        if (!name.startsWith('omniplay-')) continue;
+        const c = await caches.open(name);
+        for (const req of await c.keys()) n += (await (await c.match(req)).blob()).size;
+        if (name.startsWith('omniplay-media-v2-')) ids.add(name.slice(18));
+      }
+      out.cache = n;
+    } catch { /* unsupported */ }
+    try {
+      const root = await this.opfs();
+      if (root) {
+        let n = 0;
+        for await (const [name, dir] of root.entries()) {
+          if (dir.kind !== 'directory') continue;
+          ids.add(name);
+          for await (const f of dir.values()) if (f.kind === 'file') n += (await f.getFile()).size;
+        }
+        out.opfs = n;
+      }
+    } catch { /* unsupported */ }
+    try {
+      const d = await DB.open(); let n = 0;
+      await new Promise((res, rej) => {
+        const req = d.transaction('blobs').objectStore('blobs').openCursor();
+        req.onsuccess = () => { const c = req.result; if (!c) return res(); n += c.value.size || 0; ids.add(String(c.key).split('/')[0]); c.continue(); };
+        req.onerror = () => rej(req.error);
+      });
+      for (const r of await DB.all()) n += new Blob([JSON.stringify(r)]).size;
+      out.idb = n;
+    } catch { /* unsupported */ }
+    out.ids = ids;
+    return out;
+  },
+};
+
+// ===== HLS / DASH / Smooth manifest parsing =====
+function hlsAttrs(line) {
+  const o = {};
+  line.slice(line.indexOf(':') + 1).replace(/([A-Z0-9-]+)=("[^"]*"|[^,]*)/g, (_, k, v) => { o[k] = v.replace(/^"|"$/g, ''); });
+  return o;
+}
+function parseHls(text, base) {
+  if (!/^\s*#EXTM3U/.test(text)) throw new OmniError('manifest');
+  const lines = text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+  const out = { master: false, variants: [], media: [], segments: [], maps: [], encrypted: false, drm: false, live: true };
+  let inf = null, range = null, dur = null, map = null, next = {};
+  const byterange = (v, url) => { const [len, off] = v.split('@').map(Number); const start = Number.isFinite(off) ? off : (next[url] || 0); next[url] = start + len; return [start, start + len - 1]; };
+  for (const l of lines) {
+    if (l.startsWith('#EXT-X-STREAM-INF')) { out.master = true; inf = { attrs: hlsAttrs(l), line: l }; }
+    else if (l.startsWith('#EXT-X-MEDIA:')) { const a = hlsAttrs(l); out.media.push({ ...a, url: a.URI ? absUrl(a.URI, base) : null, line: l }); }
+    else if (l.startsWith('#EXT-X-KEY') || l.startsWith('#EXT-X-SESSION-KEY')) {
+      const a = hlsAttrs(l);
+      if (a.METHOD && a.METHOD !== 'NONE') { out.encrypted = true; if (a.METHOD !== 'AES-128' || (a.KEYFORMAT && a.KEYFORMAT !== 'identity')) out.drm = true; }
+    }
+    else if (l.startsWith('#EXT-X-MAP')) { const a = hlsAttrs(l), url = absUrl(a.URI, base); map = { url, range: a.BYTERANGE ? byterange(a.BYTERANGE, url) : null }; out.maps.push(map); }
+    else if (l.startsWith('#EXTINF')) dur = parseFloat(l.slice(8)) || 0;
+    else if (l.startsWith('#EXT-X-BYTERANGE')) range = l.slice(17);
+    else if (l === '#EXT-X-ENDLIST' || l === '#EXT-X-PLAYLIST-TYPE:VOD') out.live = false;
+    else if (!l.startsWith('#')) {
+      const url = absUrl(l, base);
+      if (inf) {
+        const a = inf.attrs, [w, ht] = (a.RESOLUTION || '').split('x').map(Number);
+        out.variants.push({ url, width: w || null, height: ht || null, bandwidth: Number(a['AVERAGE-BANDWIDTH'] || a.BANDWIDTH) || null, fps: Number(a['FRAME-RATE']) || null, codecs: a.CODECS || '', audio: a.AUDIO, subs: a.SUBTITLES, line: inf.line });
+        inf = null;
+      } else if (url) { out.segments.push({ url, duration: dur || 0, range: range ? byterange(range, url) : null }); range = null; dur = null; }
+    }
+  }
+  return out;
+}
+function isoDuration(s) {
+  const m = /^P(?:(\d+)D)?(?:T(?:(\d+)H)?(?:(\d+)M)?(?:([\d.]+)S)?)?$/.exec(s || '');
+  return m ? (+m[1] || 0) * 86400 + (+m[2] || 0) * 3600 + (+m[3] || 0) * 60 + (+m[4] || 0) : 0;
+}
+function parseMpd(text, base) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  const root = doc.documentElement;
+  if (!root || root.localName !== 'MPD') throw new OmniError('manifest');
+  const kids = (el, n) => [...el.children].filter((c) => c.localName === n);
+  const out = { live: root.getAttribute('type') === 'dynamic', drm: doc.getElementsByTagNameNS('*', 'ContentProtection').length > 0, reps: [], duration: isoDuration(root.getAttribute('mediaPresentationDuration')), periods: kids(root, 'Period').length };
+  const rebase = (el, b) => { const u = kids(el, 'BaseURL')[0]; return u ? absUrl(u.textContent.trim(), b) : b; };
+  const period = kids(root, 'Period')[0];
+  if (!period) throw new OmniError('manifest');
+  const pDur = isoDuration(period.getAttribute('duration')) || out.duration;
+  const pBase = rebase(period, rebase(root, base));
+  for (const set of kids(period, 'AdaptationSet')) {
+    const sBase = rebase(set, pBase);
+    for (const rep of kids(set, 'Representation')) {
+      const at = (n) => rep.getAttribute(n) || set.getAttribute(n);
+      const mime = at('mimeType') || '', type = set.getAttribute('contentType') || mime.split('/')[0];
+      const rBase = rebase(rep, sBase);
+      const chain = [period, set, rep];
+      const merged = (name) => { const els = chain.map((e) => kids(e, name)[0]).filter(Boolean); if (!els.length) return null; const attrs = {}; els.forEach((e) => [...e.attributes].forEach((a) => { attrs[a.name] = a.value; })); return { attrs, child: (n) => { for (const e of els.slice().reverse()) { const c = kids(e, n)[0]; if (c) return c; } return null; }, kids: (n) => { for (const e of els.slice().reverse()) { const c = kids(e, n); if (c.length) return c; } return []; } }; };
+      const id = rep.getAttribute('id'), bw = Number(at('bandwidth')) || 0;
+      const fr = (at('frameRate') || '').split('/').map(Number);
+      const r = { id, type, mime, codecs: at('codecs') || '', width: Number(at('width')) || null, height: Number(at('height')) || null, bandwidth: bw, fps: fr[0] ? Math.round((fr[0] / (fr[1] || 1)) * 100) / 100 : null, lang: set.getAttribute('lang') || '', init: null, segments: [], single: false };
+      const tpl = merged('SegmentTemplate'), list = merged('SegmentList');
+      if (tpl) {
+        const a = tpl.attrs, scale = Number(a.timescale) || 1, start = a.startNumber != null ? Number(a.startNumber) : 1;
+        const fill = (s, num, time) => absUrl(s.replace(/\$(RepresentationID|Number|Bandwidth|Time)(?:%0(\d+)d)?\$/g, (_, k, w) => { const v = { RepresentationID: id, Number: num, Bandwidth: bw, Time: time }[k]; return w ? String(v).padStart(Number(w), '0') : v; }), rBase);
+        if (a.initialization) r.init = { url: fill(a.initialization) };
+        const tl = tpl.child('SegmentTimeline');
+        if (tl && a.media) {
+          let time = 0, num = start;
+          const ss = kids(tl, 'S');
+          ss.forEach((s, i) => {
+            if (s.hasAttribute('t')) time = Number(s.getAttribute('t'));
+            const d = Number(s.getAttribute('d')); let rp = Number(s.getAttribute('r')) || 0;
+            if (rp < 0) { const end = ss[i + 1]?.hasAttribute('t') ? Number(ss[i + 1].getAttribute('t')) : pDur * scale; rp = Math.max(0, Math.ceil((end - time) / d) - 1); }
+            for (let k = 0; k <= rp && r.segments.length < 100000; k++) { r.segments.push({ url: fill(a.media, num, time), duration: d / scale }); time += d; num++; }
+          });
+        } else if (a.duration && a.media && pDur) {
+          const d = Number(a.duration) / scale, count = Math.min(100000, Math.ceil(pDur / d - 0.001));
+          for (let k = 0; k < count; k++) r.segments.push({ url: fill(a.media, start + k, k * Number(a.duration)), duration: d });
+        }
+      } else if (list) {
+        const toRange = (v) => (v ? v.split('-').map(Number) : null);
+        const init = list.child('Initialization');
+        if (init) r.init = { url: absUrl(init.getAttribute('sourceURL') || rBase, rBase), range: toRange(init.getAttribute('range')) };
+        const d = (Number(list.attrs.duration) || 0) / (Number(list.attrs.timescale) || 1);
+        r.segments = list.kids('SegmentURL').map((s) => ({ url: absUrl(s.getAttribute('media') || rBase, rBase), range: toRange(s.getAttribute('mediaRange')), duration: d }));
+      } else if (rBase !== base) { r.single = true; r.segments = [{ url: rBase, duration: pDur }]; }
+      out.reps.push(r);
+    }
+  }
+  if (!out.reps.length) throw new OmniError('manifest');
+  return out;
+}
+
+// ===== AdapterRegistry, PlatformAdapters, 20 acquisition methods, OmniStreamEngine =====
+const EXT = { mp4: /\.mp4$/i, webm: /\.webm$/i, ogg: /\.(ogg|ogv)$/i, mov: /\.(mov|m4v)$/i, hls: /\.m3u8$/i, dash: /\.mpd$/i, mss: /\.ism[lv]?(\/manifest.*)?$/i, audio: /\.(mp3|m4a|aac|wav|flac|opus)$/i };
+const MIME = [[/mpegurl/i, 'hls'], [/dash\+xml/i, 'dash'], [/vnd\.ms-sstr/i, 'mss'], [/^(video|audio)\//i, 'file']];
+const host = (u) => u.hostname.toLowerCase().replace(/^(www|m|mobile)\./, '');
+const segs = (u) => u.pathname.split('/').filter(Boolean);
+const enc = encodeURIComponent;
+function nameFromUrl(u) {
+  let last = segs(u).pop() || u.hostname;
+  try { last = decodeURIComponent(last); } catch { /* keep */ }
+  return last.replace(/\.[a-z0-9]{2,5}$/i, '').replace(/[-_]+/g, ' ').slice(0, 90) || u.hostname;
+}
+function startSeconds(raw) {
+  if (!raw) return 0;
+  if (/^\d+$/.test(raw)) return +raw;
+  const m = /(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s)?/i.exec(raw);
+  return (+m[1] || 0) * 3600 + (+m[2] || 0) * 60 + (+m[3] || 0);
+}
+const embed = (url, extra = {}) => ({ kind: 'embed', url, ...extra });
+const media = (kind, url, extra = {}) => ({ kind, url, ...extra });
+function mediaKind(u) {
+  const p = u.pathname;
+  if (EXT.hls.test(p)) return 'hls';
+  if (EXT.dash.test(p)) return 'dash';
+  if (EXT.mss.test(p)) return 'mss';
+  if ([EXT.mp4, EXT.webm, EXT.ogg, EXT.mov, EXT.audio].some((r) => r.test(p))) return 'file';
+  return null;
+}
+
+const CAPS = { quality: 'Chosen inside the official player', subtitles: 'Inside the official player', download: false, auth: 'Public videos only', limits: 'Playback state is not observable; private, age-gated or embed-disabled videos will not play.' };
+const AdapterRegistry = {
+  list: [],
+  register(a) {
+    const caps = { ...CAPS, ...a.caps };
+    const self = {
+      name: a.name, domain: a.domain, method: a.method || 'Platform adapter → official embed', formats: a.formats || 'Official embedded player',
+      canHandle: (u) => a.match(u),
+      detect: (u) => (a.match(u) ? a.name : null),
+      getMetadata: async (u) => (a.meta ? a.meta(u).catch(() => ({})) : {}),
+      getPlaybackSource: async (u, ctx) => (await a.sources(u, ctx)) || [],
+      getAvailableQualities: async (u) => (await self.getPlaybackSource(u, {})).filter((c) => c.height).map((c) => c.height),
+      getCapabilities: () => caps,
+      getErrorInformation: (e) => ERRORS[classify(e)],
+    };
+    this.list.push(self); return self;
+  },
+  find(u) { return this.list.find((a) => a.canHandle(u)); },
+};
+const oembed = (endpoint) => async (u) => { const d = await getJson(endpoint + enc(u.href)); return { title: d.title, thumbnail: d.thumbnail_url }; };
+const on = (...names) => (u) => names.includes(host(u));
+const A = (o) => AdapterRegistry.register(o);
+
+A({ name: 'YouTube', domain: 'youtube.com', match: on('youtube.com', 'youtu.be', 'youtube-nocookie.com', 'music.youtube.com'), method: 'Official IFrame Player API',
+  meta: async (u) => { const id = ytId(u); return id ? { thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`, ...(await oembed('https://www.youtube.com/oembed?format=json&url=')(u).catch(() => ({}))) } : {}; },
+  sources: (u) => { const id = ytId(u), pl = u.searchParams.get('list'); const t = startSeconds(u.searchParams.get('t') || u.searchParams.get('start'));
+    if (!id && !pl) return [];
+    const q = new URLSearchParams({ rel: '0', enablejsapi: '1', playsinline: '1' }); if (t) q.set('start', t); if (pl) { q.set('list', pl.replace(/[^\w-]/g, '')); if (!id) q.set('listType', 'playlist'); }
+    if (/^https?:/.test(location.protocol)) q.set('origin', location.origin);
+    return [embed(`https://www.youtube-nocookie.com/embed/${id || 'videoseries'}?${q}`, { sdk: 'youtube' })]; },
+  caps: { quality: 'Selected by YouTube (gear menu); its API does not allow setting it' } });
+function ytId(u) { const s = segs(u); let id = host(u) === 'youtu.be' ? s[0] : u.searchParams.get('v') || (['embed', 'shorts', 'live', 'v'].includes(s[0]) ? s[1] : null); id = (id || '').replace(/[^\w-]/g, '').slice(0, 16); return id && id !== 'videoseries' ? id : null; }
+
+A({ name: 'Vimeo', domain: 'vimeo.com', match: on('vimeo.com', 'player.vimeo.com'), method: 'Official Player SDK', meta: oembed('https://vimeo.com/api/oembed.json?url='),
+  sources: (u) => { const s = segs(u), i = s.findIndex((x) => /^\d+$/.test(x)); if (i < 0) return []; const hash = u.searchParams.get('h') || (/^[a-f0-9]{8,}$/i.test(s[i + 1] || '') ? s[i + 1] : ''); return [embed(`https://player.vimeo.com/video/${s[i]}${hash ? '?h=' + enc(hash) : ''}`, { sdk: 'vimeo' })]; } });
+A({ name: 'Dailymotion', domain: 'dailymotion.com', match: on('dailymotion.com', 'dai.ly', 'geo.dailymotion.com'),
+  meta: async (u) => { const id = dmId(u); const d = await getJson(`https://api.dailymotion.com/video/${enc(id)}?fields=title,thumbnail_360_url`); return { title: d.title, thumbnail: d.thumbnail_360_url }; },
+  sources: (u) => (dmId(u) ? [embed(`https://geo.dailymotion.com/player.html?video=${enc(dmId(u))}`)] : []) });
+function dmId(u) { return host(u) === 'dai.ly' ? segs(u)[0] : u.searchParams.get('video') || /\/video\/([a-z0-9]+)/i.exec(u.pathname)?.[1]; }
+A({ name: 'Twitch', domain: 'twitch.tv', match: on('twitch.tv', 'clips.twitch.tv', 'player.twitch.tv'), caps: { limits: 'Twitch only embeds when OmniPlay is served from http(s); the parent domain must match.' },
+  sources: (u) => { const s = segs(u), p = enc(location.hostname || 'localhost'), tail = `&parent=${p}&autoplay=false`;
+    const clip = host(u) === 'clips.twitch.tv' ? s[0] : (s[1] === 'clip' ? s[2] : u.searchParams.get('clip'));
+    if (clip) return [embed(`https://clips.twitch.tv/embed?clip=${enc(clip)}${tail}`)];
+    const vod = s[0] === 'videos' ? s[1] : u.searchParams.get('video'); if (vod) return [embed(`https://player.twitch.tv/?video=${enc(vod)}${tail}`)];
+    const ch = u.searchParams.get('channel') || (s[0] && !['directory', 'downloads', 'settings', 'p'].includes(s[0]) ? s[0] : null);
+    return ch ? [embed(`https://player.twitch.tv/?channel=${enc(ch)}${tail}`)] : []; } });
+A({ name: 'TikTok', domain: 'tiktok.com', match: on('tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'), meta: oembed('https://www.tiktok.com/oembed?url='),
+  caps: { limits: 'Full /@user/video/ID links work best; short links need TikTok’s oEmbed to resolve them.' },
+  sources: async (u) => { let id = /\/(?:video|v|player\/v1)\/(\d+)/.exec(u.pathname)?.[1];
+    if (!id) { try { const d = await getJson('https://www.tiktok.com/oembed?url=' + enc(u.href)); id = d.embed_product_id || /data-video-id="(\d+)"/.exec(d.html)?.[1]; } catch { /* unresolved */ } }
+    return id ? [embed(`https://www.tiktok.com/player/v1/${id}`)] : []; } });
+A({ name: 'Instagram', domain: 'instagram.com', match: on('instagram.com'), caps: { limits: 'Public posts and reels only; Instagram may require sign-in.' },
+  sources: (u) => { const m = /\/(p|reel|reels|tv)\/([\w-]+)/.exec(u.pathname); return m ? [embed(`https://www.instagram.com/${m[1] === 'reels' ? 'reel' : m[1]}/${m[2]}/embed/`)] : []; } });
+A({ name: 'Facebook', domain: 'facebook.com', match: on('facebook.com', 'fb.watch', 'web.facebook.com'), caps: { limits: 'Public videos only; short fb.watch links may be refused by the plugin.' },
+  sources: (u) => [embed(`https://www.facebook.com/plugins/video.php?href=${enc(u.href)}&show_text=false`)] });
+A({ name: 'X / Twitter', domain: 'x.com', match: on('x.com', 'twitter.com'), caps: { limits: 'Embeds the whole post; some videos only play on X.' },
+  sources: (u) => { const id = /\/status\/(\d+)/.exec(u.pathname)?.[1]; return id ? [embed(`https://platform.twitter.com/embed/Tweet.html?id=${id}&theme=dark&dnt=true`)] : []; } });
+A({ name: 'Reddit', domain: 'reddit.com', match: on('reddit.com', 'old.reddit.com', 'v.redd.it'), caps: { limits: 'Needs the full post link (…/comments/…).' },
+  sources: (u) => (/\/comments\/\w+/.test(u.pathname) ? [embed(`https://embed.reddit.com${u.pathname}?embed=true&theme=dark`)] : []) });
+A({ name: 'Kick', domain: 'kick.com', match: on('kick.com', 'player.kick.com'), caps: { limits: 'Live channels only; Kick clips and VODs have no documented embed.' },
+  sources: (u) => { const s = segs(u); return s.length === 1 ? [embed(`https://player.kick.com/${enc(s[0])}`)] : []; } });
+A({ name: 'Rumble', domain: 'rumble.com', match: on('rumble.com'), caps: { limits: 'Watch-page links need Rumble’s oEmbed to allow the request; /embed/ links always work.' },
+  sources: async (u) => { if (u.pathname.startsWith('/embed/')) return [embed(u.href)]; try { const d = await getJson('https://rumble.com/api/Media/oembed.json?url=' + enc(u.href)); const src = iframeSrc(d.html); return src ? [embed(src)] : []; } catch { return []; } } });
+A({ name: 'Bilibili', domain: 'bilibili.com', match: on('bilibili.com', 'player.bilibili.com'), caps: { limits: 'Region and sign-in rules apply.' },
+  sources: (u) => { const bv = /\/video\/(BV\w+)/i.exec(u.pathname)?.[1], av = /\/video\/av(\d+)/i.exec(u.pathname)?.[1]; return bv || av ? [embed(`https://player.bilibili.com/player.html?${bv ? 'bvid=' + bv : 'aid=' + av}&autoplay=0`)] : []; } });
+A({ name: 'Streamable', domain: 'streamable.com', match: on('streamable.com'), meta: oembed('https://api.streamable.com/oembed.json?url='),
+  sources: (u) => { const s = segs(u), c = ['e', 'o', 's'].includes(s[0]) ? s[1] : s[0]; return c ? [embed(`https://streamable.com/e/${enc(c)}`)] : []; } });
+A({ name: 'Loom', domain: 'loom.com', match: on('loom.com'), meta: oembed('https://www.loom.com/v1/oembed?url='),
+  sources: (u) => { const id = /\/(?:share|embed)\/([a-f0-9]+)/i.exec(u.pathname)?.[1]; return id ? [embed(`https://www.loom.com/embed/${id}`)] : []; } });
+A({ name: 'Wistia', domain: 'wistia.com', match: (u) => /(^|\.)(wistia\.(com|net)|wi\.st)$/.test(u.hostname),
+  sources: (u) => { const id = /\/(?:medias|embed\/iframe)\/(\w+)/.exec(u.pathname)?.[1]; return id ? [embed(`https://fast.wistia.net/embed/iframe/${id}`)] : []; } });
+A({ name: 'Internet Archive', domain: 'archive.org', match: (u) => host(u) === 'archive.org' && /^\/(details|embed)\//.test(u.pathname), method: 'Metadata API → original files (embed fallback)', formats: 'MP4, WebM, OGV',
+  caps: { quality: 'Each derivative file the item offers', subtitles: 'VTT/SRT files in the item', download: true, limits: 'Restricted or lending items are not playable.' },
+  sources: async (u, ctx) => { const id = segs(u)[1], out = [];
+    try { const d = await getJson('https://archive.org/metadata/' + enc(id));
+      if (d.metadata?.['access-restricted-item'] !== 'true') {
+        const url = (f) => `https://archive.org/download/${enc(id)}/${f.name.split('/').map(enc).join('/')}`;
+        const vids = (d.files || []).filter((f) => /\.(mp4|webm|ogv)$/i.test(f.name) && f.private !== 'true');
+        const first = vids[0]?.name.replace(/(\.\w+|_\d+kb|\.ia)*\.\w+$/i, '');
+        const variants = vids.filter((f) => f.name.startsWith(first)).map((f) => ({ url: url(f), height: +f.height || null, width: +f.width || null, size: +f.size || null, label: f.format }));
+        if (variants.length) out.push(media('file', pickVariant(variants, Settings.watchQ).url, { variants, method: 'Platform API' }));
+        ctx.subtitles = (d.files || []).filter((f) => /\.(vtt|srt)$/i.test(f.name)).slice(0, 20).map((f) => ({ url: url(f), label: f.name, lang: '' }));
+        ctx.meta = { title: d.metadata?.title, thumbnail: 'https://archive.org/services/img/' + enc(id) };
+      } } catch { /* fall back to the embed */ }
+    out.push(embed(`https://archive.org/embed/${enc(id)}`)); return out; } });
+A({ name: 'Google Drive', domain: 'drive.google.com', match: on('drive.google.com'), caps: { limits: 'The file must be shared as “anyone with the link”; third-party cookie settings can block it.' },
+  sources: (u) => { const id = /\/file\/d\/([\w-]+)/.exec(u.pathname)?.[1] || u.searchParams.get('id'); return id ? [embed(`https://drive.google.com/file/d/${enc(id)}/preview`)] : []; } });
+A({ name: 'Google Photos', domain: 'photos.google.com', match: on('photos.google.com', 'photos.app.goo.gl'), method: 'None (no public embed)', formats: '—', caps: { quality: '—', subtitles: '—', limits: 'Google Photos offers no third-party embed. Open the original site.' },
+  sources: (u, ctx) => { ctx.blocked = 'embed'; return []; } });
+A({ name: 'SoundCloud', domain: 'soundcloud.com', match: on('soundcloud.com'), meta: oembed('https://soundcloud.com/oembed?format=json&url='), sources: (u) => [embed(`https://w.soundcloud.com/player/?url=${enc(u.href)}&visual=true`)] });
+for (const name of ['Netflix', 'Prime Video', 'Disney+', 'Max', 'Hulu', 'Apple TV+']) {
+  const d = { Netflix: 'netflix.com', 'Prime Video': 'primevideo.com', 'Disney+': 'disneyplus.com', Max: 'max.com', Hulu: 'hulu.com', 'Apple TV+': 'tv.apple.com' }[name];
+  A({ name, domain: d, match: on(d), method: 'None (DRM + sign-in)', formats: '—', caps: { quality: '—', subtitles: '—', auth: 'Paid account', limits: 'DRM protected. Not supported by design.' }, sources: (u, ctx) => { ctx.blocked = 'drm'; return []; } });
+}
+
+function iframeSrc(html, base) {
+  if (!html) return null;
+  const f = new DOMParser().parseFromString(html, 'text/html').querySelector('iframe[src]');
+  return f ? absUrl(f.getAttribute('src'), base || 'https://invalid.invalid') : null;
+}
+// Reads a page's declared video information (methods 11–15, 18). Never executes the page.
+function scanDocument(text, base) {
+  const out = [], meta = {}, subs = [];
+  const add = (method, raw, extra = {}) => { const url = raw && absUrl(raw, base); if (!url) return; const k = MIME.find(([r]) => r.test(extra.type || ''))?.[1] || mediaKind(new URL(url)); if (k) out.push(media(k, url, { method, ...extra })); else if (extra.embeddable) out.push(embed(url, { method, untrusted: true })); };
+  if (/^\s*(<\?xml[^>]*>\s*)?<(rss|feed)\b/i.test(text)) {
+    const x = new DOMParser().parseFromString(text, 'application/xml');
+    meta.title = x.querySelector('channel > title, feed > title')?.textContent;
+    const items = [...x.querySelectorAll('item, entry')].slice(0, 100);
+    meta.feed = items.map((it) => { const e = it.querySelector('enclosure[url], link[rel="enclosure"][href]') || it.getElementsByTagName('media:content')[0]; const url = e && absUrl(e.getAttribute('url') || e.getAttribute('href'), base); return url ? { url, title: it.querySelector('title')?.textContent || nameFromUrl(new URL(url)), type: e.getAttribute('type') || '' } : null; }).filter(Boolean);
+    meta.feed.slice(0, 1).forEach((f) => add('RSS enclosure', f.url, { type: f.type }));
+    return { out, meta, subs };
+  }
+  const d = new DOMParser().parseFromString(text, 'text/html');
+  base = absUrl(d.querySelector('base[href]')?.getAttribute('href') || '', base) || base;
+  const m = (n) => d.querySelector(`meta[property="${n}"], meta[name="${n}"]`)?.getAttribute('content');
+  meta.title = m('og:title') || d.querySelector('title')?.textContent?.trim();
+  meta.thumbnail = absUrl(m('og:image') || d.querySelector('video[poster]')?.getAttribute('poster') || '', base);
+  if (meta.thumbnail === base) meta.thumbnail = null;
+  d.querySelectorAll('video, audio').forEach((v) => {
+    add('HTML5 video element', v.getAttribute('src'));
+    v.querySelectorAll('source[src]').forEach((s) => add('HTML video source', s.getAttribute('src'), { type: s.getAttribute('type') || '', height: parseInt(s.getAttribute('res') || s.getAttribute('size') || s.getAttribute('data-res') || s.getAttribute('label'), 10) || null }));
+    v.querySelectorAll('track[src]').forEach((t) => { const url = absUrl(t.getAttribute('src'), base); if (url && /subtitles|captions|^$/.test(t.getAttribute('kind') || '')) subs.push({ url, label: t.getAttribute('label') || t.getAttribute('srclang') || 'Subtitles', lang: t.getAttribute('srclang') || '' }); });
+  });
+  ['og:video:secure_url', 'og:video:url', 'og:video', 'twitter:player:stream'].forEach((n) => add('Open Graph metadata', m(n), { type: m('og:video:type') || '', embeddable: m('og:video:type') === 'text/html' }));
+  add('Open Graph metadata', m('twitter:player'), { embeddable: true });
+  d.querySelectorAll('script[type="application/ld+json"]').forEach((s) => {
+    try { const walk = (o) => { if (!o || typeof o !== 'object') return; if (/VideoObject|AudioObject/.test(String(o['@type']))) { if (o.isAccessibleForFree === false || o.isAccessibleForFree === 'False') { meta.paywalled = true; return; } add('JSON-LD metadata', o.contentUrl); add('JSON-LD metadata', o.embedUrl, { embeddable: true }); } Object.values(o).forEach(walk); }; walk(JSON.parse(s.textContent)); } catch { /* bad JSON */ }
+  });
+  d.querySelectorAll('iframe[src]').forEach((f) => { const url = absUrl(f.getAttribute('src'), base); if (!url) return; const u = new URL(url), a = AdapterRegistry.find(u); if (a || /\/(embed|player)\b/i.test(u.pathname)) out.push(embed(url, { method: 'Embedded player in page', untrusted: true, adapterUrl: a ? url : null })); });
+  d.querySelectorAll('a[href], link[rel="enclosure"]').forEach((a) => { if (out.length < 40) { const url = absUrl(a.getAttribute('href'), base); if (url && mediaKind(new URL(url))) add('Linked media file', url); } });
+  meta.oembed = absUrl(d.querySelector('link[type="application/json+oembed"]')?.getAttribute('href') || '', base);
+  if (meta.oembed === base) meta.oembed = null;
+  meta.rss = d.querySelector('link[type="application/rss+xml"]')?.getAttribute('href');
+  return { out, meta, subs };
+}
+async function tryPeerTube(u, ctx) {
+  const id = /^\/(?:w|videos\/watch|videos\/embed)\/([\w-]{6,})/.exec(u.pathname)?.[1];
+  if (!id) return [];
+  try {
+    const d = await getJson(`${u.origin}/api/v1/videos/${id}`);
+    if (!d.uuid) return [];
+    ctx.meta = { title: d.name, thumbnail: d.thumbnailPath && u.origin + d.thumbnailPath };
+    ctx.platform = 'PeerTube';
+    const out = [], files = (f) => (f || []).map((x) => ({ url: x.fileUrl, height: x.resolution?.id || null, size: x.size || null, fps: x.fps })).filter((x) => x.url && x.height !== 0);
+    const hls = d.streamingPlaylists?.[0];
+    if (hls?.playlistUrl) out.push(media('hls', hls.playlistUrl, { method: 'PeerTube API' }));
+    const v = files(d.files).length ? files(d.files) : files(hls?.files);
+    if (v.length) out.push(media('file', pickVariant(v, Settings.watchQ).url, { variants: v, method: 'PeerTube API' }));
+    out.push(embed(`${u.origin}/videos/embed/${d.uuid}`, { method: 'PeerTube embed', untrusted: true }));
+    return out;
+  } catch { return []; }
+}
+function pickVariant(list, pref) {
+  const s = list.slice().sort((a, b) => (a.height || 0) - (b.height || 0));
+  if (pref === 'auto' || pref === 'ask') { const fit = s.filter((v) => (v.height || 0) <= Math.max(720, Math.round(screen.height * devicePixelRatio))); return fit.pop() || s[0]; }
+  return s.filter((v) => (v.height || 0) <= +pref).pop() || s[0];
+}
+
+const METHODS = [
+  'Direct MP4', 'Direct WebM', 'Direct OGG/OGV', 'Direct MOV/M4V', 'HTTP progressive (content-type probe)', 'HTTP Range probe',
+  'HLS master playlist', 'HLS media playlist', 'MPEG-DASH manifest', 'Smooth Streaming (via dash.js)', 'HTML5 video element', 'HTML video source',
+  'Open Graph metadata', 'JSON-LD metadata', 'oEmbed discovery', 'Official platform API', 'Official embed SDK', 'RSS enclosure', 'PeerTube API', 'Platform adapter',
+];
+const OmniStreamEngine = {
+  validate(raw) {
+    let s = (raw || '').trim();
+    const src = /<iframe[^>]+src=["']([^"']+)["']/i.exec(s); if (src) s = src[1].replace(/&amp;/g, '&');
+    if (!s) throw new OmniError('invalid', 'Paste a video URL first.');
+    if (s.startsWith('//')) s = 'https:' + s;
+    else if (!/^[a-z][a-z\d+.-]*:/i.test(s) || /^[\w.-]+:\d+(\/|$)/.test(s)) s = 'https://' + s;
+    let u; try { u = new URL(s); } catch { throw new OmniError('invalid'); }
+    if (!isWeb(u)) throw new OmniError('invalid', 'Only http:// and https:// links are supported.');
+    if (u.username || u.password) throw new OmniError('invalid', 'Links containing a username or password are not accepted.');
+    return u;
+  },
+  async detect(raw, { pageSource, log = () => {} } = {}) {
+    const u = this.validate(raw);
+    const ctx = { url: u.href, meta: {}, subtitles: [], candidates: [], trace: [], blocked: null, platform: null, inspected: false };
+    const note = (t) => { ctx.trace.push(t); log(t); };
+    const add = (list, method) => list.forEach((c) => { c.method ||= method; if (!ctx.candidates.some((x) => x.url === c.url)) ctx.candidates.push(c); });
+    const adapter = AdapterRegistry.find(u);
+    if (adapter) {
+      ctx.platform = adapter.name; note(`Adapter matched: ${adapter.name}`);
+      const [list, meta] = await Promise.all([adapter.getPlaybackSource(u, ctx), adapter.getMetadata(u)]);
+      ctx.meta = { ...ctx.meta, ...meta };
+      add(list, 'Platform adapter');
+      if (ctx.blocked) return this.finish(u, ctx);
+      if (!list.length) note('Adapter found no playable item in this URL shape; trying generic methods');
+    }
+    const kind = mediaKind(u);
+    if (kind) { add([media(kind, u.href)], { hls: 'HLS manifest', dash: 'DASH manifest', mss: 'Smooth Streaming', file: 'Direct file' }[kind]); note(`URL extension indicates ${kind}`); }
+    if (!ctx.candidates.length) {
+      add(await tryPeerTube(u, ctx), 'PeerTube API');
+      if (ctx.candidates.length) note('PeerTube API answered');
+    }
+    if (!ctx.candidates.length || pageSource) await this.inspect(u, ctx, add, note, pageSource);
+    if (!ctx.candidates.length && !ctx.blocked) {
+      note('No declared media found; last resort is framing the page itself');
+      add([embed(u.href, { untrusted: true, lastResort: true })], 'Direct web embed');
+    }
+    return this.finish(u, ctx);
+  },
+  async inspect(u, ctx, add, note, pageSource) {
+    let text = pageSource;
+    if (!text) {
+      try {
+        // Range keeps a media response small; a page usually ignores it and returns 200.
+        const res = await fetchT(u.href, {}, 9000);
+        const type = res.headers.get('content-type') || '';
+        const kind = MIME.find(([r]) => r.test(type))?.[1];
+        const final = res.url || u.href;
+        if (!res.ok) { ctx.httpError = new HttpError(res.status); note(`Server answered HTTP ${res.status}`); res.body?.cancel(); return; }
+        if (kind) { res.body?.cancel(); add([media(kind, final)], 'Content-type probe'); note(`Content-Type ${type} → ${kind}`); return; }
+        if (!/html|xml|rss|atom|text\//i.test(type)) { res.body?.cancel(); add([media('file', final)], 'Content-type probe'); return; }
+        const reader = res.body.getReader(), parts = []; let size = 0;
+        while (size < 3e6) { const { done, value } = await reader.read(); if (done) break; parts.push(value); size += value.length; }
+        reader.cancel().catch(() => {});
+        text = await new Blob(parts).text();
+        if (/^\s*#EXTM3U/.test(text)) return add([media('hls', final)], 'HLS manifest');
+        if (/<MPD[\s>]/.test(text.slice(0, 2000))) return add([media('dash', final)], 'DASH manifest');
+      } catch (e) {
+        ctx.inspectFailed = true;
+        note('The page could not be read (no CORS permission, or unreachable). It was NOT inspected.');
+        // A media element does not need CORS, so an extension-less file can still play.
+        if (await probeElement(u.href)) add([media('file', u.href)], 'Media element probe');
+        return;
+      }
+    }
+    ctx.inspected = true;
+    note(pageSource ? 'Inspecting the page source you pasted' : 'Page readable; inspecting declared video information');
+    const scan = scanDocument(text, u.href);
+    ctx.meta = { ...scan.meta, ...ctx.meta }; ctx.subtitles.push(...scan.subs);
+    if (scan.meta.paywalled) { ctx.blocked = 'auth'; note('The page marks this video as not free to access'); return; }
+    const rank = { file: 1, hls: 0, dash: 2, mss: 3, embed: 4 };
+    let found = scan.out.sort((a, b) => rank[a.kind] - rank[b.kind]);
+    const res = found.filter((c) => c.kind === 'file' && c.height);
+    if (res.length > 1) found = [media('file', pickVariant(res, Settings.watchQ).url, { variants: res, method: 'HTML video source' }), ...found.filter((c) => !res.includes(c))];
+    for (const c of found) {
+      if (c.adapterUrl) { const eu = new URL(c.adapterUrl), a = AdapterRegistry.find(eu); const list = await a.getPlaybackSource(eu, {}); if (list.length) { add(list.map((x) => ({ ...x, method: `Embedded ${a.name} player` })), ''); continue; } }
+      add([c], c.method);
+    }
+    if (scan.meta.oembed) {
+      try { const d = await getJson(scan.meta.oembed); const src = iframeSrc(d.html, u.href); if (src) add([embed(src, { untrusted: true })], 'oEmbed discovery'); ctx.meta.title ||= d.title; ctx.meta.thumbnail ||= d.thumbnail_url; }
+      catch { note('oEmbed endpoint was declared but could not be read'); }
+    }
+    note(`Found ${ctx.candidates.length} playback option(s)`);
+  },
+  finish(u, ctx) {
+    ctx.title = ctx.meta.title || nameFromUrl(u);
+    ctx.domain = host(u);
+    ctx.thumbnail = ctx.meta.thumbnail || null;
+    return ctx;
+  },
+};
+// Method 6: can a byte range be read? (needed for resumable downloads)
+async function probeRange(url) {
+  try { const r = await fetchT(url, { headers: { Range: 'bytes=0-0' } }, 8000); r.body?.cancel(); return r.status === 206; } catch { return false; }
+}
+function probeElement(url) {
+  return new Promise((res) => {
+    const v = document.createElement('video'); v.preload = 'metadata'; v.muted = true;
+    const done = (ok) => { clearTimeout(t); v.onloadedmetadata = v.onerror = null; v.removeAttribute('src'); v.load(); res(ok); };
+    const t = setTimeout(() => done(false), 6000);
+    v.onloadedmetadata = () => done(true); v.onerror = () => done(false); v.src = url;
+  });
+}
+
+// ===== PlaybackManager + QualityManager =====
+const STATE_STYLE = { Idle: 'bg-slate-500', Detecting: 'bg-amber-400', Connecting: 'bg-amber-400', Loading: 'bg-amber-400', Buffering: 'bg-amber-400', Playing: 'bg-emerald-400', Paused: 'bg-sky-400', Completed: 'bg-indigo-400', Embedded: 'bg-indigo-400', Failed: 'bg-rose-400', Restricted: 'bg-rose-400' };
+const Player = {
+  video: null, frame: null, ctx: null, index: 0, token: 0, hls: null, dash: null, sdk: null, blobUrls: [], trackUrls: [], offline: null, lastSaved: 0,
+  state: 'Idle',
+  setState(s) { this.state = s; $('headerStatusText').textContent = s; $('headerStatusDot').className = 'h-1.5 w-1.5 rounded-full ' + STATE_STYLE[s]; },
+  overlay(name, text) {
+    $('loadingOverlay').classList.toggle('hidden', name !== 'loading'); $('errorOverlay').classList.toggle('hidden', name !== 'error');
+    $('loadingOverlay').classList.toggle('flex', name === 'loading'); $('errorOverlay').classList.toggle('flex', name === 'error');
+    if (text) $('loadingText').textContent = text;
+  },
+  teardown() {
+    this.savePosition(true);
+    this.token++;
+    clearTimeout(this.timer);
+    try { this.hls?.destroy(); } catch { /* gone */ }
+    try { this.dash?.destroy ? this.dash.destroy() : this.dash?.reset(); } catch { /* gone */ }
+    try { this.sdk?.destroy?.(); } catch { /* gone */ }
+    this.hls = this.dash = this.sdk = null;
+    this.offline?.stop(); this.offline = null;
+    const v = this.video; v.pause(); v.removeAttribute('src'); v.replaceChildren(); v.load(); v.poster = '';
+    this.blobUrls.splice(0).forEach(URL.revokeObjectURL);
+    this.trackUrls.splice(0).forEach(URL.revokeObjectURL);
+    const f = h('iframe', { id: 'iframeElement', class: 'hidden h-full w-full border-0 bg-black', title: 'Embedded video player' });
+    this.frame.replaceWith(f); this.frame = f;
+    this.fillQuality([]); this.fillAudio([]); this.fillSubs();
+  },
+  reset() {
+    this.teardown(); this.ctx = null; this.overlay(null); this.setState('Idle');
+    this.video.classList.add('hidden'); $('emptyState').classList.remove('hidden'); $('playerToolbar').classList.add('hidden'); $('resetPlayerBtn').classList.add('hidden');
+  },
+  // Fallback engine: try candidates in order until one works or all are used.
+  async play(ctx, index = 0) {
+    this.teardown();
+    const token = this.token;
+    this.ctx = ctx; this.index = index;
+    $('emptyState').classList.add('hidden'); $('resetPlayerBtn').classList.remove('hidden');
+    const c = ctx.candidates[index];
+    if (!c) return this.fail(ctx.blocked || ctx.lastCode || (ctx.httpError ? classify(ctx.httpError) : ctx.inspectFailed ? 'embed' : 'format'));
+    UI.showMeta(ctx, c);
+    this.overlay('loading', `Trying ${c.method}…`); this.setState('Connecting');
+    const isEmbed = c.kind === 'embed';
+    this.video.classList.toggle('hidden', isEmbed); this.frame.classList.toggle('hidden', !isEmbed);
+    $('nativeControlsRow').classList.toggle('hidden', isEmbed); $('nativeControlsRow').classList.toggle('flex', !isEmbed);
+    try {
+      if (isEmbed) await this.startEmbed(c, token);
+      else {
+        this.setState('Loading');
+        this.video.playbackRate = this.video.defaultPlaybackRate = Settings.speed;
+        if (c.kind === 'file') await this.startFile(c, token);
+        else if (c.kind === 'hls') await this.startHls(c, token);
+        else if (c.kind === 'offline-dash') { this.offline = new OfflineDash(this.video, c.record); await this.offline.start(); this.autoplay(); }
+        else await this.startDash(c, token);
+        if (token !== this.token) return;
+        for (const s of ctx.subtitles) this.addSubtitle(s).catch(() => {});
+        this.timer = setTimeout(() => { if (token === this.token && this.video.readyState < 1) this.next('network'); }, 25000);
+      }
+    } catch (e) { if (token === this.token) { console.warn(e); this.next(classify(e)); } }
+  },
+  next(code) {
+    const ctx = this.ctx; if (!ctx) return;
+    ctx.lastCode = code;
+    ctx.trace.push(`${ctx.candidates[this.index]?.method || 'Method'} failed: ${ERRORS[code][0]}`);
+    if (code !== 'drm' && this.index + 1 < ctx.candidates.length) { toast('That method failed. Trying the next one…'); this.play(ctx, this.index + 1); }
+    else this.fail(code);
+  },
+  fail(code) {
+    clearTimeout(this.timer);
+    const [title, msg] = ERRORS[code] || ERRORS.network;
+    $('errorTitle').textContent = title;
+    $('errorMessage').textContent = msg + (this.ctx?.inspectFailed ? ' The page itself could not be inspected from this browser; you can paste its source below the URL box.' : '');
+    $('errorOpenTabBtn').href = this.ctx?.url || 'about:blank';
+    this.overlay('error'); this.setState(['drm', 'auth', 'embed'].includes(code) ? 'Restricted' : 'Failed');
+    UI.showTrace(this.ctx);
+  },
+  autoplay() { if (Settings.autoplay) this.video.play().catch(() => this.setState('Paused')); },
+  async startFile(c, token) {
+    this.video.src = c.url;
+    if (c.variants) this.fillQuality(c.variants.map((v, i) => ({ value: i, height: v.height, fps: v.fps, label: v.label })), c.variants.findIndex((v) => v.url === c.url), (i) => this.switchFile(c, +i), false);
+    if (token === this.token) this.autoplay();
+  },
+  switchFile(c, i) {
+    const v = this.video, at = v.currentTime, paused = v.paused, variant = c.variants[i];
+    c.url = variant.url; if (variant.height) setSetting('watchQ', variant.height);
+    v.src = variant.url;
+    v.addEventListener('loadedmetadata', () => { v.currentTime = at; v.playbackRate = Settings.speed; if (!paused) v.play().catch(() => {}); }, { once: true });
+    UI.showMeta(this.ctx, c);
+  },
+  async startHls(c, token) {
+    let Hls = null;
+    try { Hls = await loadLib('hls'); } catch { /* native HLS may still work */ }
+    if (token !== this.token) return;
+    if (!Hls?.isSupported()) {
+      if (!this.video.canPlayType('application/vnd.apple.mpegurl')) throw new OmniError(Hls ? 'browser' : 'library');
+      if (c.record) throw new OmniError('browser', 'Offline HLS needs Media Source Extensions, which this browser lacks.');
+      this.video.src = c.url; return this.autoplay();
+    }
+    const cfg = { capLevelToPlayerSize: Settings.capToPlayer, enableWorker: true };
+    const hls = this.hls = new Hls(cfg);
+    let recovered = 0;
+    hls.on(Hls.Events.MANIFEST_PARSED, (_e, data) => {
+      const lv = data.levels.map((l, i) => ({ value: i, height: l.height, bitrate: l.bitrate, fps: l.frameRate || +l.attrs?.['FRAME-RATE'] || null }));
+      const want = +Settings.watchQ;
+      let pick = -1;
+      if (want && lv.length > 1) { const ok = lv.filter((l) => l.height && l.height <= want); pick = ok.length ? ok.sort((a, b) => b.height - a.height)[0].value : 0; hls.startLevel = hls.loadLevel = pick; }
+      this.fillQuality(lv, pick, (i) => { hls.currentLevel = +i; setSetting('watchQ', +i < 0 ? 'auto' : lv[+i].height || 'auto'); }, true);
+      this.autoplay();
+    });
+    hls.on(Hls.Events.LEVEL_SWITCHED, (_e, d) => { const l = hls.levels[d.level]; if (l?.height) $('qualityNow').textContent = `${l.height}p`; });
+    const audio = () => this.fillAudio(hls.audioTracks.map((t, i) => ({ value: i, label: t.name || t.lang })), hls.audioTrack, (i) => { hls.audioTrack = +i; });
+    hls.on(Hls.Events.AUDIO_TRACKS_UPDATED, audio);
+    hls.on(Hls.Events.SUBTITLE_TRACKS_UPDATED, () => setTimeout(() => this.fillSubs(), 0));
+    hls.on(Hls.Events.ERROR, (_e, d) => {
+      if (token !== this.token || !d.fatal) return;
+      if (d.type === Hls.ErrorTypes.MEDIA_ERROR && recovered++ < 2) return hls.recoverMediaError();
+      const code = d.type === Hls.ErrorTypes.KEY_SYSTEM_ERROR ? 'drm' : d.response?.code >= 400 ? classify(new HttpError(d.response.code)) : /manifest/i.test(d.details) && /pars/i.test(d.details) ? 'manifest' : d.type === Hls.ErrorTypes.NETWORK_ERROR ? 'network' : 'decode';
+      this.next(code);
+    });
+    hls.loadSource(c.url); hls.attachMedia(this.video);
+  },
+  async startDash(c, token) {
+    let dashjs;
+    try { dashjs = await loadLib('dash'); if (c.kind === 'mss') await addScript('https://cdn.jsdelivr.net/npm/dashjs@5.3.0/dist/modern/umd/dash.mss.min.js'); } catch { throw new OmniError('library'); }
+    if (token !== this.token) return;
+    if (!window.MediaSource && !window.ManagedMediaSource) throw new OmniError('browser');
+    const p = this.dash = dashjs.MediaPlayer().create();
+    const E = dashjs.MediaPlayer.events;
+    p.on(E.ERROR, (ev) => { if (token !== this.token) return; const m = JSON.stringify(ev.error || ''); this.next(/key|protection|license|drm/i.test(m) ? 'drm' : /manifest|mpd/i.test(m) ? 'manifest' : 'network'); });
+    p.on(E.STREAM_INITIALIZED, () => {
+      const reps = p.getRepresentationsByType ? p.getRepresentationsByType('video') : [];
+      const lv = reps.map((r, i) => ({ value: i, height: r.height, bitrate: r.bandwidth, fps: r.frameRate || null }));
+      const auto = (on) => p.updateSettings({ streaming: { abr: { autoSwitchBitrate: { video: on } } } });
+      const set = (i, save) => { if (+i < 0) auto(true); else { auto(false); p.setRepresentationForTypeByIndex('video', +i, true); } if (save) setSetting('watchQ', +i < 0 ? 'auto' : lv[+i].height || 'auto'); };
+      let pick = -1; const want = +Settings.watchQ;
+      if (want && lv.length) { const ok = lv.filter((l) => l.height <= want).sort((a, b) => b.height - a.height); pick = ok[0]?.value ?? 0; set(pick); }
+      this.fillQuality(lv, pick, (i) => set(i, true), true);
+      const tracks = p.getTracksFor('audio') || [];
+      this.fillAudio(tracks.map((t, i) => ({ value: i, label: t.lang || `Track ${i + 1}` })), tracks.indexOf(p.getCurrentTrackFor('audio')), (i) => p.setCurrentTrack(tracks[+i]));
+      setTimeout(() => this.fillSubs(), 300);
+    });
+    p.initialize(this.video, c.url, Settings.autoplay);
+  },
+  async startEmbed(c, token) {
+    const f = this.frame;
+    f.allow = 'autoplay; fullscreen; picture-in-picture; encrypted-media; clipboard-write; gyroscope; accelerometer';
+    f.allowFullscreen = true;
+    f.referrerPolicy = 'strict-origin-when-cross-origin';
+    // Unknown pages may not navigate or take over OmniPlay.
+    if (c.untrusted) f.sandbox = 'allow-scripts allow-presentation allow-popups allow-forms' + (new URL(c.url).origin !== location.origin ? ' allow-same-origin' : '');
+    f.src = c.url;
+    const loaded = () => {
+      if (token !== this.token) return;
+      this.overlay(null); this.setState('Embedded'); UI.showMeta(this.ctx, c);
+    };
+    f.addEventListener('load', loaded, { once: true });
+    this.timer = setTimeout(loaded, 4000);
+    if (!c.sdk) return;
+    try {
+      const lib = await loadLib(c.sdk);
+      if (token !== this.token) return;
+      const set = (s) => { if (token === this.token) { this.overlay(null); this.setState(s); } };
+      if (c.sdk === 'youtube') {
+        const player = new lib(f, { events: {
+          onStateChange: (e) => set({ '-1': 'Loading', 0: 'Completed', 1: 'Playing', 2: 'Paused', 3: 'Buffering', 5: 'Paused' }[e.data] || 'Embedded'),
+          onError: (e) => { if (token === this.token) this.next([101, 150].includes(e.data) ? 'embed' : e.data === 100 ? 'missing' : 'embed'); },
+        } });
+        this.sdk = { destroy: () => {}, player };
+        if (player.addEventListener) player.addEventListener('onStateChange', () => {});
+      } else {
+        const player = new lib.Player(f);
+        player.on('play', () => set('Playing')); player.on('pause', () => set('Paused'));
+        player.on('bufferstart', () => set('Buffering')); player.on('ended', () => { set('Completed'); Queue.advance(); });
+        player.on('error', (e) => { if (token === this.token && /privacy|password|notfound/i.test(e.name)) this.next('embed'); });
+      }
+    } catch { /* the plain embed still works without the SDK */ }
+  },
+  // ---- selectors ----
+  fillQuality(levels, current = -1, apply, hasAuto) {
+    const sel = $('qualitySelect'); sel.replaceChildren(); $('qualityNow').textContent = '';
+    const show = levels.length > (hasAuto ? 0 : 1);
+    $('qualityControlWrap').classList.toggle('hidden', !show); $('qualityControlWrap').classList.toggle('flex', show);
+    if (!show) return;
+    if (hasAuto) sel.append(h('option', { value: '-1' }, 'Auto'));
+    levels.slice().sort((a, b) => (b.height || 0) - (a.height || 0)).forEach((l) => sel.append(h('option', { value: l.value }, qualityLabel(l))));
+    sel.value = String(current); sel.onchange = () => { apply(sel.value); toast('Playback quality: ' + sel.selectedOptions[0].text); };
+  },
+  fillAudio(tracks, current, apply) {
+    const sel = $('audioSelect'); sel.replaceChildren(...tracks.map((t) => h('option', { value: t.value }, t.label || `Track ${t.value + 1}`)));
+    $('audioWrap').classList.toggle('hidden', tracks.length < 2); $('audioWrap').classList.toggle('flex', tracks.length > 1);
+    sel.value = String(current); sel.onchange = () => apply(sel.value);
+  },
+  fillSubs() {
+    const sel = $('subSelect'), tracks = [...this.video.textTracks].filter((t) => /subtitles|captions/.test(t.kind) && !t.omniDead);
+    sel.replaceChildren(h('option', { value: '-1' }, 'Subtitles off'), ...tracks.map((t, i) => h('option', { value: i }, t.label || t.language || `Track ${i + 1}`)));
+    sel.value = String(tracks.findIndex((t) => t.mode === 'showing'));
+    sel.onchange = () => {
+      const i = +sel.value;
+      if (this.hls && this.hls.subtitleTracks.length) { this.hls.subtitleDisplay = i >= 0; this.hls.subtitleTrack = i >= 0 ? this.hls.subtitleTracks.findIndex((t) => t.name === tracks[i].label) : -1; }
+      tracks.forEach((t, j) => { t.mode = j === i ? 'showing' : 'disabled'; });
+      setSetting('subLang', i >= 0 ? tracks[i].language || tracks[i].label : '');
+    };
+  },
+  async addSubtitle({ url, text, label, lang }, show) {
+    const token = this.token;
+    if (text == null) { const r = await fetchT(url); if (!r.ok) return; text = await r.text(); }
+    if (token !== this.token) return;
+    const vtt = toVtt(text), blob = URL.createObjectURL(new Blob([vtt], { type: 'text/vtt' }));
+    this.trackUrls.push(blob);
+    const el = h('track', { kind: 'subtitles', label: label || 'Subtitles', srclang: lang || 'und', src: blob });
+    this.video.append(el);
+    el.track.omniText = vtt;
+    const want = show || (Settings.subLang && [lang, label].includes(Settings.subLang));
+    if (show) [...this.video.textTracks].forEach((t) => { t.mode = 'disabled'; });
+    el.track.mode = want ? 'showing' : 'hidden';
+    el.addEventListener('load', () => { if (!want) el.track.mode = 'disabled'; }, { once: true });
+    this.fillSubs();
+  },
+  shiftSubs(delta) {
+    let n = 0;
+    for (const t of this.video.textTracks) if (t.mode === 'showing' && t.cues) for (const c of [...t.cues]) { c.startTime = Math.max(0, c.startTime + delta); c.endTime = Math.max(0, c.endTime + delta); n++; }
+    toast(n ? `Subtitles ${delta > 0 ? 'delayed' : 'advanced'} ${Math.abs(delta)}s` : 'Turn a subtitle track on first');
+  },
+  // ---- position memory ----
+  savePosition(force) {
+    const v = this.video, key = this.ctx?.url;
+    if (!key || !Number.isFinite(v.duration) || v.duration < 30 || !v.currentTime) return;
+    if (!force && Date.now() - this.lastSaved < 4000) return;
+    this.lastSaved = Date.now();
+    const all = Store.get('omniplay_positions_v2', {});
+    delete all[key];
+    if (v.currentTime > 5 && v.currentTime < v.duration * 0.95) all[key] = Math.floor(v.currentTime);
+    Store.set('omniplay_positions_v2', Object.fromEntries(Object.entries(all).slice(-200)));
+  },
+  init() {
+    this.video = $('videoElement'); this.frame = $('iframeElement');
+    const v = this.video, on = (n, f) => v.addEventListener(n, f), active = () => this.ctx && v.getAttribute('src') !== null;
+    v.volume = Settings.volume; v.muted = Settings.muted;
+    on('loadedmetadata', () => {
+      this.overlay(null);
+      const at = Store.get('omniplay_positions_v2', {})[this.ctx?.url];
+      if (at && at < v.duration - 5) { v.currentTime = at; toast('Resumed at ' + fmtTime(at)); }
+      const bits = [this.ctx?.domain, v.videoWidth ? `${v.videoWidth}×${v.videoHeight}` : '', fmtTime(v.duration) || 'Live'];
+      $('activeMeta').textContent = bits.filter(Boolean).join(' · ');
+      setTimeout(() => this.fillSubs(), 0);
+    });
+    on('playing', () => { this.overlay(null); this.setState('Playing'); });
+    on('pause', () => { if (!v.ended && v.readyState > 0) this.setState('Paused'); this.savePosition(true); });
+    on('waiting', () => this.setState('Buffering'));
+    on('canplay', () => { this.overlay(null); if (v.paused) this.setState('Paused'); });
+    on('timeupdate', () => this.savePosition(false));
+    on('volumechange', () => { setSetting('volume', v.volume); setSetting('muted', v.muted); });
+    on('ended', () => { this.setState('Completed'); if (this.offline || this.ctx?.offlineId) Downloads.markWatched(this.ctx.offlineId); if (!v.loop) Queue.advance(); });
+    on('error', () => {
+      if (!active() || this.hls || this.dash || this.offline) return;
+      const code = v.error?.code;
+      const guess = !navigator.onLine ? 'offline' : code === 3 ? 'decode' : code === 2 ? 'network' : 'format';
+      const token = this.token, url = v.currentSrc || v.src;
+      if (guess !== 'format' || !/^https?:/.test(url)) return this.next(guess);
+      fetchT(url, { method: 'HEAD' }, 5000).then((r) => (r.ok ? guess : classify(new HttpError(r.status))), () => guess).then((c) => { if (token === this.token) this.next(c); });
+    });
+  },
+};
+function qualityLabel(l) {
+  const name = l.height ? `${l.height}p${l.height >= 4320 ? ' (8K)' : l.height >= 2160 ? ' (4K)' : ''}` : l.label || (l.bitrate ? `${Math.round(l.bitrate / 1000)} kbps` : 'Source');
+  return name + (l.fps ? ` · ${Math.round(l.fps)} fps` : '');
+}
+function toVtt(text) {
+  text = text.replace(/^\uFEFF/, '').replace(/\r\n?/g, '\n');
+  return /^WEBVTT/.test(text) ? text : 'WEBVTT\n\n' + text.replace(/(\d\d:\d\d:\d\d),(\d{3})/g, '$1.$2');
+}
+
+// ===== DownloadManager + OfflineLibrary =====
+const CHUNK = 4 * 1024 * 1024;
+const Downloads = {
+  items: [], running: new Map(), listeners: [],
+  emit() { this.listeners.forEach((f) => f()); },
+  async init() {
+    try { this.items = await DB.all(); } catch { this.items = []; }
+    for (const r of this.items) {
+      if (['downloading', 'preparing', 'resuming', 'queued'].includes(r.status)) { r.status = 'paused'; r.note = 'Interrupted when the page closed.'; if (Settings.autoResume) r.status = 'queued'; await DB.put(r).catch(() => {}); }
+      if (r.status === 'completed' && !(await this.verify(r))) { r.status = 'failed'; r.note = 'Stored data is missing or damaged (the browser may have evicted it). Retry downloads it again.'; await DB.put(r).catch(() => {}); }
+      if (Settings.cleanFailed && r.status === 'failed' && Date.now() - r.created > 7 * 864e5) await this.remove(r.id);
+      if (Settings.cleanWatched && r.watched) await this.remove(r.id);
+    }
+    this.emit(); this.pump();
+  },
+  get(id) { return this.items.find((r) => r.id === id); },
+  // Work out what can be saved for a detected source. Never invents sizes.
+  async plan(ctx) {
+    const c = ctx.candidates.find((x, i) => i >= Player.index && x.kind !== 'embed') || null;
+    const no = (reason, restricted) => ({ options: [], reason, restricted });
+    if (!c) return no(ctx.candidates.some((x) => x.kind === 'embed') ? 'This video only plays through the website’s own embedded player, which does not permit saving it.' : 'No downloadable media was found.', true);
+    if (c.record) return no('This is already an offline copy.');
+    try {
+      if (c.kind === 'file') {
+        const vars = c.variants || [{ url: c.url, height: Player.video.videoHeight || null }];
+        return { kind: 'file', options: await Promise.all(vars.map(async (v) => {
+          let size = v.size || null;
+          if (!size) { try { const r = await fetchT(v.url, { method: 'HEAD' }); if (r.ok) size = +r.headers.get('content-length') || null; else throw new HttpError(r.status); } catch { /* HEAD refused: size unknown */ } }
+          return { height: v.height, label: qualityLabel(v), size, url: v.url };
+        })) };
+      }
+      const res = await fetchT(c.url); if (!res.ok) throw new HttpError(res.status);
+      const text = await res.text(), base = res.url || c.url;
+      if (c.kind === 'hls') {
+        const m = parseHls(text, base);
+        if (m.encrypted) return no('This stream is encrypted. OmniPlay does not save protected media.', true);
+        if (!m.master) { if (m.live) return no('Live streams have no end, so they cannot be saved.'); const dur = m.segments.reduce((a, s) => a + s.duration, 0); return { kind: 'hls', base, text, options: [{ label: 'Source quality', height: null, duration: dur, size: null, url: base }] }; }
+        const seen = m.variants.slice().sort((a, b) => (b.height || 0) - (a.height || 0) || b.bandwidth - a.bandwidth).filter((v, i, all) => all.findIndex((x) => x.height === v.height && (x.height || x.bandwidth === v.bandwidth)) === i);
+        return { kind: 'hls', base, text, options: seen.map((v) => ({ height: v.height, label: qualityLabel({ ...v, bitrate: v.bandwidth }), bandwidth: v.bandwidth, size: null, url: v.url })) };
+      }
+      if (c.kind === 'dash') {
+        const m = parseMpd(text, base);
+        if (m.drm) return no('This DASH stream is DRM protected.', true);
+        if (m.live) return no('Live streams cannot be saved.');
+        if (m.periods > 1) return no('Multi-period DASH streams are not supported for offline use.');
+        const vids = m.reps.filter((r) => r.type === 'video' && r.segments.length && !r.single).sort((a, b) => b.height - a.height);
+        if (!vids.length) return no('This DASH layout (single indexed file) is not supported for offline use yet.');
+        const audio = m.reps.filter((r) => r.type === 'audio' && r.segments.length && !r.single).sort((a, b) => b.bandwidth - a.bandwidth)[0];
+        return { kind: 'dash', options: vids.map((v) => ({ height: v.height, label: qualityLabel(v), size: m.duration ? Math.round((v.bandwidth + (audio?.bandwidth || 0)) * m.duration / 8) : null, approx: true, video: v, audio, duration: m.duration })) };
+      }
+      return no('Smooth Streaming sources cannot be saved offline.');
+    } catch (e) {
+      const code = classify(e);
+      return no(code === 'network' ? ERRORS.cors[1] + ' It can still be watched online.' : ERRORS[code][1]);
+    }
+  },
+  async create(ctx, plan, opt, subtitles = []) {
+    const dupe = this.items.find((r) => r.source === ctx.url && r.quality === opt.label);
+    if (dupe) throw new OmniError('storage', 'That video is already in Downloads at this quality.');
+    try { await navigator.storage?.persist?.(); } catch { /* optional */ }
+    if (opt.size) { const e = await navigator.storage?.estimate?.(); if (e?.quota && opt.size > e.quota - e.usage) throw new OmniError('storage'); }
+    const rec = { id: uid('d'), source: ctx.url, domain: ctx.domain, title: ctx.title, thumbnail: ctx.thumbnail || snapshot(), kind: plan.kind, quality: opt.label, height: opt.height || null, mediaUrl: opt.url || null, size: opt.size || null, approx: !!opt.approx, received: 0, progress: 0, status: 'queued', note: '', created: Date.now(), parts: [], texts: {}, subtitles, duration: opt.duration || null };
+    if (plan.kind === 'hls') rec.hls = { base: plan.base, master: plan.text, variant: opt.url };
+    if (plan.kind === 'dash') rec.dash = { video: opt.video, audio: opt.audio || null };
+    await DB.put(rec); this.items.push(rec); this.emit(); this.pump();
+    return rec;
+  },
+  pump() {
+    for (const r of this.items.filter((x) => x.status === 'queued').sort((a, b) => a.created - b.created)) {
+      if (this.running.size >= Settings.concurrency) break;
+      this.run(r);
+    }
+  },
+  async run(rec) {
+    const ac = new AbortController();
+    this.running.set(rec.id, ac);
+    const resumed = rec.received > 0;
+    rec.status = resumed ? 'resuming' : 'preparing'; rec.note = ''; rec.speed = null; this.emit();
+    try {
+      await DB.put(rec);
+      if (rec.kind === 'file') await this.runFile(rec, ac.signal);
+      else await this.runSegments(rec, ac.signal);
+      if (ac.signal.aborted) return;
+      if (!(await this.verify(rec))) throw new OmniError('manifest', 'Verification failed: a stored part is missing or the size does not match.');
+      rec.status = 'completed'; rec.progress = 1; rec.size = rec.received; rec.approx = false;
+      toast('Download complete: ' + rec.title);
+    } catch (e) {
+      if (!ac.signal.aborted) {
+        const code = classify(e);
+        rec.status = 'failed'; rec.note = e instanceof OmniError ? e.message : `${ERRORS[code][0]}. ${ERRORS[code][1]}`;
+      }
+    } finally {
+      this.running.delete(rec.id); rec.speed = null;
+      if (this.get(rec.id)) await DB.put(rec).catch(() => {});
+      else await Blobs.remove(rec.id);
+      this.emit(); this.pump();
+    }
+  },
+  tracker(rec) {
+    let t = performance.now(), n = 0, saved = t;
+    return (bytes) => {
+      n += bytes; const now = performance.now();
+      if (now - t > 700) { rec.speed = n / ((now - t) / 1000); t = now; n = 0; this.emit(); }
+      if (now - saved > 2000) { saved = now; DB.put(rec).catch(() => {}); }
+    };
+  },
+  async runFile(rec, signal) {
+    let offset = rec.parts.reduce((a, p) => a + p.size, 0);
+    const headers = offset ? { Range: `bytes=${offset}-` } : {};
+    let res = await fetch(rec.mediaUrl, { headers, signal, credentials: 'omit' }).catch((e) => { if (signal.aborted) throw e; if (offset) return fetch(rec.mediaUrl, { signal, credentials: 'omit' }); throw e; });
+    if (!res.ok) throw new HttpError(res.status);
+    const stamp = res.headers.get('last-modified');
+    const changed = offset && stamp && rec.stamp && stamp !== rec.stamp;
+    if (offset && (res.status !== 206 || changed)) {
+      rec.note = changed ? 'The file changed on the server, so the download restarted.' : 'This server does not allow resuming, so the download restarted.';
+      toast(rec.note); await Blobs.remove(rec.id); rec.parts = []; offset = 0;
+      if (res.status === 206) { res.body?.cancel(); res = await fetch(rec.mediaUrl, { signal, credentials: 'omit' }); if (!res.ok) throw new HttpError(res.status); }
+    }
+    const len = +res.headers.get('content-length') || null;
+    rec.total = len ? offset + len : rec.size;
+    rec.stamp = stamp; rec.mime = (res.headers.get('content-type') || '').split(';')[0] || 'video/mp4';
+    if (/text\/html/.test(rec.mime)) throw new OmniError('format', 'The server returned a web page instead of a video.');
+    rec.status = 'downloading'; rec.received = offset; this.emit();
+    const tick = this.tracker(rec), reader = res.body.getReader();
+    let buf = [], size = 0;
+    const flush = async () => {
+      if (!size) return;
+      const n = rec.parts.length, blob = new Blob(buf);
+      const store = await Blobs.put(rec.id, n, blob, 'opfs');
+      rec.parts.push({ n, size: blob.size, store }); buf = []; size = 0;
+    };
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (signal.aborted) return;
+      if (done) break;
+      buf.push(value); size += value.length; rec.received += value.length;
+      if (rec.total) rec.progress = Math.min(0.999, rec.received / rec.total);
+      tick(value.length);
+      if (size >= CHUNK) await flush();
+    }
+    await flush();
+    if (rec.total && rec.received !== rec.total) throw new OmniError('network', `The connection ended early (${fmtBytes(rec.received)} of ${fmtBytes(rec.total)}). Retry to resume.`);
+    rec.total = rec.received;
+  },
+  async manifestSegments(rec, signal) {
+    const list = [], push = (s) => { if (s?.url && !list.some((x) => x.key === segKey(s.url, s.range))) list.push({ url: s.url, range: s.range || null, key: segKey(s.url, s.range) }); };
+    if (rec.kind === 'dash') {
+      for (const rep of [rec.dash.video, rec.dash.audio]) if (rep) { push(rep.init); rep.segments.forEach(push); }
+      return list;
+    }
+    const text = async (url) => { const r = await fetch(url, { signal, credentials: 'omit' }); if (!r.ok) throw new HttpError(r.status); return r.text(); };
+    const { base, master, variant } = rec.hls, m = parseHls(master, base);
+    const playlists = [variant];
+    if (m.master) {
+      const v = m.variants.find((x) => x.url === variant);
+      const audios = m.media.filter((x) => x.TYPE === 'AUDIO' && x['GROUP-ID'] === v.audio && x.url);
+      const audio = audios.find((x) => x.DEFAULT === 'YES') || audios[0];
+      const subs = m.media.filter((x) => x.TYPE === 'SUBTITLES' && x['GROUP-ID'] === v.subs && x.url);
+      const absolute = (line, url) => line.replace(/URI="[^"]*"/, () => `URI="${url}"`);
+      const out = ['#EXTM3U', '#EXT-X-VERSION:6', '#EXT-X-INDEPENDENT-SEGMENTS'];
+      if (audio) { out.push(absolute(audio.line, audio.url)); playlists.push(audio.url); }
+      subs.forEach((s) => { out.push(absolute(s.line, s.url)); playlists.push(s.url); });
+      out.push(v.line, v.url);
+      rec.texts[base] = out.join('\n');
+    }
+    for (const url of playlists) {
+      if (url !== base || !rec.texts[base]) rec.texts[url] = url === base ? master : await text(url);
+      const p = parseHls(rec.texts[url], url);
+      if (p.encrypted) throw new OmniError('drm', 'This stream is encrypted. OmniPlay does not save protected media.');
+      if (p.live) throw new OmniError('manifest', 'This is a live stream and cannot be saved.');
+      p.maps.forEach(push); p.segments.forEach(push);
+    }
+    return list;
+  },
+  async runSegments(rec, signal) {
+    const segsList = await this.manifestSegments(rec, signal);
+    if (!segsList.length) throw new OmniError('manifest');
+    rec.count = segsList.length; rec.status = 'downloading';
+    const have = new Set(rec.parts.map((p) => p.key));
+    const tick = this.tracker(rec);
+    let next = 0, failed = null;
+    const worker = async () => {
+      while (next < segsList.length && !signal.aborted && !failed) {
+        const n = next++, s = segsList[n];
+        if (have.has(s.key)) continue;
+        try {
+          const res = await fetch(s.url, { signal, credentials: 'omit', headers: s.range ? { Range: `bytes=${s.range[0]}-${s.range[1]}` } : {} });
+          if (!res.ok) throw new HttpError(res.status);
+          if (s.range && res.status !== 206) throw new OmniError('network', 'The server ignored a byte-range request.');
+          const blob = await res.blob();
+          if (signal.aborted) return;
+          const store = await Blobs.put(rec.id, n, blob, 'cache');
+          rec.parts.push({ n, key: s.key, size: blob.size, store });
+          rec.received += blob.size; rec.progress = Math.min(0.999, rec.parts.length / rec.count);
+          tick(blob.size);
+        } catch (e) { failed ||= e; }
+      }
+    };
+    await Promise.all([worker(), worker(), worker()]);
+    if (failed && !signal.aborted) throw failed;
+  },
+  async verify(rec) {
+    if (!rec.parts.length) return false;
+    for (const p of rec.parts) { const b = await Blobs.get(rec.id, p.n, p.store); if (!b || b.size !== p.size) return false; }
+    if (rec.kind !== 'file') return rec.parts.length === rec.count;
+    return !rec.total || rec.parts.reduce((a, p) => a + p.size, 0) === rec.total;
+  },
+  pause(id) { const r = this.get(id); if (!r || r.status === 'completed') return; r.status = 'paused'; this.running.get(id)?.abort(); DB.put(r).catch(() => {}); this.emit(); },
+  resume(id) {
+    const r = this.get(id); if (!r || this.running.has(id)) return;
+    if (r.status === 'failed' && r.note.startsWith('Stored data')) { r.parts = []; r.received = 0; r.progress = 0; }
+    r.status = 'queued'; r.note = ''; this.emit(); this.pump();
+  },
+  async remove(id) {
+    const r = this.get(id); if (!r) return;
+    this.items = this.items.filter((x) => x.id !== id);
+    this.running.get(id)?.abort();
+    await Blobs.remove(id); await DB.del(id).catch(() => {});
+    this.emit();
+  },
+  async markWatched(id) { const r = this.get(id); if (r) { r.watched = true; await DB.put(r).catch(() => {}); } },
+  async playOffline(id) {
+    const rec = this.get(id);
+    if (!rec || !(await this.verify(rec))) return toast('This download is incomplete or damaged.');
+    UI.view('player');
+    const ctx = { url: 'offline:' + rec.id, offlineId: rec.id, title: rec.title, domain: rec.domain + ' (offline)', thumbnail: rec.thumbnail, meta: {}, trace: [], subtitles: rec.subtitles || [], platform: 'Offline', sourceUrl: rec.source };
+    let cand;
+    const urls = [];
+    if (rec.kind === 'file') {
+      const blobs = [];
+      for (const p of rec.parts) blobs.push(await Blobs.get(rec.id, p.n, p.store));
+      cand = { kind: 'file', url: URL.createObjectURL(new Blob(blobs, { type: rec.mime })) };
+      urls.push(cand.url);
+    } else if (rec.kind === 'hls') cand = { kind: 'hls', url: await offlineHls(rec, urls), record: rec };
+    else cand = { kind: 'offline-dash', url: rec.source, record: rec };
+    cand.method = 'Offline copy'; ctx.candidates = [cand];
+    await Player.play(ctx);
+    Player.blobUrls.push(...urls);
+  },
+};
+const segKey = (url, range) => url + (range ? `#${range[0]}-${range[1]}` : '');
+function snapshot() {
+  const v = Player.video;
+  try { if (!v.videoWidth) return null; const c = h('canvas', { width: 240, height: Math.round(240 * v.videoHeight / v.videoWidth) }); c.getContext('2d').drawImage(v, 0, 0, c.width, c.height); return c.toDataURL('image/jpeg', 0.6); } catch { return null; }
+}
+// Rebuilds stored HLS playlists so every address is a local blob: URL, so playback cannot touch the network.
+async function offlineHls(rec, urls) {
+  const index = new Map(rec.parts.map((p) => [p.key, p]));
+  const make = (data, type) => { const u = URL.createObjectURL(new Blob([data], { type })); urls.push(u); return u; };
+  const local = async (s) => { const p = index.get(segKey(s.url, s.range)); const b = p && (await Blobs.get(rec.id, p.n, p.store)); if (!b) throw new OmniError('missing', 'A stored segment is missing.'); return make(b, 'video/mp4'); };
+  const rebuild = async (url) => {
+    const text = rec.texts[url], parsed = parseHls(text, url), out = [];
+    let seg = 0, map = 0;
+    for (const line of text.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+      if (line.startsWith('#EXT-X-BYTERANGE')) continue;
+      if (line.startsWith('#EXT-X-MAP')) out.push(`#EXT-X-MAP:URI="${await local(parsed.maps[map++])}"`);
+      else if (line.startsWith('#')) out.push(line);
+      else out.push(await local(parsed.segments[seg++]));
+    }
+    return make(out.join('\n'), 'application/vnd.apple.mpegurl');
+  };
+  const { base, master } = rec.hls;
+  if (!parseHls(master, base).master) return rebuild(base);
+  let top = rec.texts[base];
+  for (const url of Object.keys(rec.texts).filter((u) => u !== base)) { const blob = await rebuild(url); top = top.split(url).join(blob); }
+  return make(top, 'application/vnd.apple.mpegurl');
+}
+// Offline DASH: feeds stored init + media segments straight into Media Source Extensions.
+class OfflineDash {
+  constructor(video, rec) { this.video = video; this.rec = rec; this.dead = false; }
+  async start() {
+    const MS = window.MediaSource || window.ManagedMediaSource;
+    if (!MS) throw new OmniError('browser');
+    const reps = [this.rec.dash.video, this.rec.dash.audio].filter(Boolean);
+    const types = reps.map((r) => `${r.mime}; codecs="${r.codecs}"`);
+    if (types.some((t) => !MS.isTypeSupported(t))) throw new OmniError('format');
+    const ms = this.ms = new MS();
+    if (window.ManagedMediaSource && ms instanceof window.ManagedMediaSource) this.video.disableRemotePlayback = true;
+    this.url = URL.createObjectURL(ms); this.video.src = this.url;
+    await new Promise((r) => ms.addEventListener('sourceopen', r, { once: true }));
+    if (this.rec.duration) ms.duration = this.rec.duration;
+    const index = new Map(this.rec.parts.map((p) => [p.key, p]));
+    const read = async (s) => { const p = index.get(segKey(s.url, s.range)); const b = p && (await Blobs.get(this.rec.id, p.n, p.store)); if (!b) throw new OmniError('missing', 'A stored segment is missing.'); return b.arrayBuffer(); };
+    this.tracks = [];
+    const buffers = types.map((t) => ms.addSourceBuffer(t)); // all must exist before any data is appended
+    for (let i = 0; i < reps.length; i++) {
+      const rep = reps[i], sb = buffers[i];
+      let t = 0; const times = rep.segments.map((s) => { const at = t; t += s.duration; return at; });
+      const track = { rep, sb, times, done: new Set(), read };
+      if (rep.init) await this.append(sb, await read(rep.init));
+      this.tracks.push(track);
+    }
+    this.fill = this.fill.bind(this);
+    this.video.addEventListener('timeupdate', this.fill); this.video.addEventListener('seeking', this.fill);
+    await this.fill();
+  }
+  op(sb, fn) { return new Promise((res, rej) => { const ok = () => { sb.removeEventListener('error', bad); res(); }, bad = () => { sb.removeEventListener('updateend', ok); rej(new OmniError('decode')); }; sb.addEventListener('updateend', ok, { once: true }); sb.addEventListener('error', bad, { once: true }); try { fn(); } catch (e) { rej(e); } }); }
+  append(sb, data) { return this.op(sb, () => sb.appendBuffer(data)); }
+  buffered(sb, t) { for (let i = 0; i < sb.buffered.length; i++) if (t >= sb.buffered.start(i) - 0.3 && t <= sb.buffered.end(i) - 0.1) return true; return false; }
+  async fill() {
+    if (this.busy || this.dead) { this.again = true; return; }
+    this.busy = true;
+    try {
+      do {
+        this.again = false;
+        const now = this.video.currentTime;
+        for (const tr of this.tracks) {
+          if (now > 40 && tr.sb.buffered.length && tr.sb.buffered.start(0) < now - 40) { await this.op(tr.sb, () => tr.sb.remove(0, now - 30)); tr.done.forEach((i) => { if (tr.times[i] < now - 25) tr.done.delete(i); }); }
+          let i = tr.times.findIndex((x, k) => x + tr.rep.segments[k].duration > now);
+          for (; i >= 0 && i < tr.times.length && tr.times[i] < now + 30 && !this.dead; i++) {
+            const mid = tr.times[i] + tr.rep.segments[i].duration / 2;
+            if (tr.done.has(i) && this.buffered(tr.sb, mid)) continue;
+            await this.append(tr.sb, await tr.read(tr.rep.segments[i])); tr.done.add(i);
+          }
+        }
+        const t0 = this.tracks[0];
+        if (!this.dead && this.ms.readyState === 'open' && t0.done.has(t0.times.length - 1) && now > t0.times[t0.times.length - 1] - 30 && !this.tracks.some((x) => x.sb.updating)) this.ms.endOfStream();
+      } while (this.again && !this.dead);
+    } catch (e) { if (!this.dead) { console.warn(e); Player.fail(classify(e)); } } finally { this.busy = false; }
+  }
+  stop() { this.dead = true; this.video.removeEventListener('timeupdate', this.fill); this.video.removeEventListener('seeking', this.fill); if (this.url) URL.revokeObjectURL(this.url); }
+}
+
+// ===== HistoryManager, QueueManager, UIController =====
+const BADGE = { file: 'border-emerald-500/30 bg-emerald-500/15 text-emerald-300', hls: 'border-cyan-500/30 bg-cyan-500/15 text-cyan-300', dash: 'border-teal-500/30 bg-teal-500/15 text-teal-300', mss: 'border-blue-500/30 bg-blue-500/15 text-blue-300', embed: 'border-indigo-500/30 bg-indigo-500/15 text-indigo-300' };
+const BTN = 'inline-flex items-center gap-1.5 rounded-lg border border-borderline bg-elevated px-2.5 py-1.5 text-xs font-medium text-slate-200 hover:border-slate-500 hover:text-white disabled:opacity-40';
+const PRIMARY = 'inline-flex items-center gap-1.5 rounded-lg bg-indigo-500 px-3 py-1.5 text-xs font-semibold text-white hover:bg-indigo-400 disabled:opacity-40';
+const CARD = 'rounded-2xl border border-borderline bg-surface/90 p-4';
+const btn = (label, ic, fn, cls = BTN, extra = {}) => h('button', { type: 'button', class: cls, onclick: fn, title: label, ...extra }, ic ? icon(ic, 'h-3.5 w-3.5') : null, label);
+
+function makeList(key, max) {
+  return {
+    items: (Store.get(key, []) || []).filter((x) => x && typeof x.url === 'string' && /^https?:/i.test(x.url)),
+    save() { Store.set(key, this.items); UI.renderLists(); },
+    entry: (ctx, kind) => ({ id: uid('i'), url: ctx.url, title: ctx.title, badge: ctx.platform || kind.toUpperCase(), styleKey: kind, domain: ctx.domain, timestamp: Date.now() }),
+    remove(id) { this.items = this.items.filter((x) => x.id !== id); this.save(); },
+    max,
+  };
+}
+const History = makeList('omniplay_history_v1', 100);
+History.add = function (ctx) { this.items = [this.entry(ctx, ctx.candidates[0]?.kind || 'embed'), ...this.items.filter((x) => x.url !== ctx.url)].slice(0, this.max); this.save(); };
+const Queue = makeList('omniplay_queue_v1', 500);
+Queue.autoplay = Store.get('omniplay_autoplay_queue_v1', true);
+Queue.has = function (url) { return this.items.some((x) => x.url === url); };
+Queue.step = function (d) {
+  const i = this.items.findIndex((x) => x.url === Player.ctx?.url);
+  const next = this.items[i < 0 ? (d > 0 ? 0 : -1) : i + d];
+  if (next) App.load(next.url, next.title); else toast(d > 0 ? 'No next item in the queue' : 'No previous item in the queue');
+};
+Queue.advance = function () { const i = this.items.findIndex((x) => x.url === Player.ctx?.url); if (this.autoplay && i >= 0 && this.items[i + 1]) this.step(1); };
+Queue.move = function (id, d) { const i = this.items.findIndex((x) => x.id === id), j = i + d; if (j < 0 || j >= this.items.length) return; [this.items[i], this.items[j]] = [this.items[j], this.items[i]]; this.save(); };
+
+const UI = {
+  current: 'home', tab: 'history', filter: 'all', search: '', sort: 'new', selected: new Set(),
+  view(name) {
+    this.current = name;
+    const main = ['home', 'player', 'history', 'queue'].includes(name);
+    $('viewMain').classList.toggle('hidden', !main);
+    $('viewDownloads').classList.toggle('hidden', name !== 'downloads'); $('viewSettings').classList.toggle('hidden', name !== 'settings');
+    $('homePanel').classList.toggle('hidden', name !== 'home');
+    if (name === 'history' || name === 'queue') { this.tab = name; this.renderLists(); $('sidebar').scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }
+    document.querySelectorAll('[data-nav]').forEach((b) => { const on = b.dataset.nav === name; b.setAttribute('aria-current', on ? 'page' : 'false'); b.classList.toggle('bg-indigo-500/20', on); b.classList.toggle('text-white', on); });
+    if (name === 'downloads') { this.renderDownloads(); this.renderStorage(); }
+    if (name === 'settings') this.renderSettings();
+  },
+  feedback(msg, info) {
+    const box = $('inputFeedback'); box.classList.toggle('hidden', !msg); box.textContent = msg || '';
+    box.className = `mt-2.5 rounded-lg border px-3 py-2 text-xs ${info ? 'border-indigo-500/30 bg-indigo-500/10 text-indigo-200' : 'border-rose-500/30 bg-rose-500/10 text-rose-200'}${msg ? '' : ' hidden'}`;
+  },
+  showMeta(ctx, c) {
+    $('playerToolbar').classList.remove('hidden');
+    const kind = c.kind === 'offline-dash' ? 'dash' : c.kind;
+    const badge = $('sourceBadge'); badge.textContent = ctx.platform || { file: 'File', hls: 'HLS', dash: 'DASH', mss: 'Smooth', embed: 'Embed' }[kind];
+    badge.className = 'inline-flex shrink-0 rounded-md border px-2 py-0.5 text-[11px] font-semibold uppercase ' + BADGE[kind];
+    $('activeTitle').textContent = ctx.title; $('activeMeta').textContent = `${ctx.domain} · ${c.method}`;
+    const link = ctx.sourceUrl || ctx.url;
+    for (const id of ['openTabBtn', 'noticeOpenTabBtn', 'errorOpenTabBtn']) $(id).href = link;
+    let note = '';
+    if (c.lastResort) note = (ctx.inspectFailed ? 'OmniPlay could not read this page (the site does not allow cross-origin reading), so it was not inspected. ' : 'No video was declared on this page. ') + 'Showing the page itself. If the frame is blank or refuses to connect, the site blocks embedding: open it in a new tab.';
+    else if (c.kind === 'embed' && location.protocol === 'file:' && /youtube|twitch/.test(c.url)) note = 'You opened OmniPlay as a local file. YouTube (error 153) and Twitch need it served over http(s): for example run “python -m http.server” in its folder and open http://localhost:8000.';
+    else if (c.kind === 'embed') note = 'This is the site’s own player. Use its controls for quality and captions. OmniPlay cannot save it for offline use.';
+    $('embedNotice').classList.toggle('hidden', !note); $('embedNotice').classList.toggle('flex', !!note); $('embedNoticeText').textContent = note;
+    $('tryNextBtn').classList.toggle('hidden', this && ctx.candidates.length <= 1);
+    this.updateQueueBtn(); this.showTrace(ctx);
+  },
+  showTrace(ctx) {
+    $('traceList').replaceChildren(...(ctx?.trace || []).map((t) => h('li', {}, t)));
+    $('traceBox').classList.toggle('hidden', !ctx?.trace?.length);
+    const feed = ctx?.meta?.feed || [];
+    $('feedBox').classList.toggle('hidden', feed.length < 2);
+    $('feedList').replaceChildren(...feed.map((f) => h('li', {}, h('button', { type: 'button', class: 'w-full truncate rounded px-2 py-1 text-left hover:bg-elevated', onclick: () => App.load(f.url, f.title) }, f.title))));
+  },
+  updateQueueBtn() { const on = Player.ctx && Queue.has(Player.ctx.url); $('saveToQueueLabel').textContent = on ? 'In Queue' : 'Queue'; $('saveToQueueBtn').classList.toggle('text-indigo-300', !!on); },
+  renderLists() {
+    const isH = this.tab === 'history', list = isH ? History : Queue;
+    $('historyCount').textContent = History.items.length; $('queueCount').textContent = Queue.items.length;
+    for (const [id, on] of [['tabHistory', isH], ['tabQueue', !isH]]) { $(id).setAttribute('aria-selected', on); $(id).classList.toggle('border-indigo-500', on); $(id).classList.toggle('text-white', on); $(id).classList.toggle('border-transparent', !on); $(id).classList.toggle('text-slate-400', !on); }
+    $('queueOptionsBar').classList.toggle('hidden', isH); $('queueOptionsBar').classList.toggle('flex', !isH);
+    $('clearListBtn').classList.toggle('hidden', !list.items.length);
+    const rows = list.items.map((it, i) => {
+      const active = Player.ctx?.url === it.url;
+      const small = (label, ic, fn) => h('button', { type: 'button', class: 'rounded-md p-1 text-slate-500 hover:bg-elevated hover:text-white', title: label, 'aria-label': label, onclick: fn }, icon(ic, 'h-3.5 w-3.5'));
+      return h('div', { class: `flex items-start gap-2 rounded-xl border p-2.5 ${active ? 'border-indigo-500/50 bg-indigo-500/10' : 'border-borderline/70 bg-canvas/50'}` },
+        h('button', { type: 'button', class: 'min-w-0 flex-1 text-left', 'data-play': it.url, onclick: () => App.load(it.url, it.title) },
+          h('div', { class: 'truncate text-xs font-medium text-slate-100' }, it.title || it.url),
+          h('p', { class: 'mt-1 truncate text-[11px] text-slate-500' }, `${it.badge} · ${it.domain}`)),
+        !isH && i > 0 ? small('Move up', 'chevron-up', () => Queue.move(it.id, -1)) : null,
+        !isH && i < list.items.length - 1 ? small('Move down', 'chevron-down', () => Queue.move(it.id, 1)) : null,
+        small('Remove', 'trash-2', () => { list.remove(it.id); this.updateQueueBtn(); }));
+    });
+    $('listContainer').replaceChildren(...(rows.length ? rows : [h('p', { class: 'px-4 py-10 text-center text-xs text-slate-500' }, isH ? 'Videos you load will appear here.' : 'Your queue is empty. Use “Queue” under the player.')]));
+  },
+  renderDownloads() {
+    const all = Downloads.items;
+    const active = (r) => ['queued', 'preparing', 'downloading', 'resuming'].includes(r.status);
+    const stats = [['Total', all.length], ['Active', all.filter(active).length], ['Completed', all.filter((r) => r.status === 'completed').length], ['Paused', all.filter((r) => r.status === 'paused').length], ['Failed', all.filter((r) => r.status === 'failed').length], ['Stored', fmtBytes(all.reduce((a, r) => a + r.parts.reduce((x, p) => x + p.size, 0), 0))]];
+    $('dlStats').replaceChildren(...stats.map(([k, v]) => h('div', { class: CARD }, h('div', { class: 'text-lg font-semibold text-white' }, String(v)), h('div', { class: 'text-[11px] uppercase text-slate-500' }, k))));
+    let list = all.filter((r) => this.filter === 'all' || (this.filter === 'downloading' ? active(r) : this.filter === 'library' ? r.status === 'completed' : r.status === this.filter));
+    if (this.search) list = list.filter((r) => (r.title + ' ' + r.domain).toLowerCase().includes(this.search));
+    list.sort({ new: (a, b) => b.created - a.created, old: (a, b) => a.created - b.created, name: (a, b) => a.title.localeCompare(b.title), size: (a, b) => (b.size || 0) - (a.size || 0) }[this.sort]);
+    this.selected.forEach((id) => { if (!Downloads.get(id)) this.selected.delete(id); });
+    $('dlSelected').textContent = this.selected.size ? `${this.selected.size} selected` : '';
+    $('dlRemoveSel').disabled = !this.selected.size;
+    document.querySelectorAll('[data-filter]').forEach((b) => b.classList.toggle('bg-indigo-500/20', b.dataset.filter === this.filter));
+    $('dlList').replaceChildren(...(list.length ? list.map((r) => this.row(r)) : [h('p', { class: CARD + ' text-center text-xs text-slate-500' }, this.filter === 'library' ? 'Completed downloads appear here and play without a connection.' : 'Nothing here yet. Load a direct, HLS or DASH video and press Download.')]));
+  },
+  row(r) {
+    const pct = Math.floor(r.progress * 100), done = r.status === 'completed';
+    const total = r.total || r.size;
+    const eta = r.status === 'downloading' && r.speed && total ? fmtTime(Math.max(0, total - r.received) / r.speed) : null;
+    const info = done ? [r.quality, fmtBytes(r.received), new Date(r.created).toLocaleDateString(), 'Available offline']
+      : [r.quality, `${pct}%`, `${fmtBytes(r.received)} of ${total ? (r.approx ? '≈' : '') + fmtBytes(total) : 'unknown size'}`, r.speed ? fmtBytes(r.speed) + '/s' : null, eta ? eta + ' left' : null];
+    const actions = [];
+    if (done) actions.push(btn('Play offline', 'play', () => Downloads.playOffline(r.id), PRIMARY));
+    else if (r.status === 'paused') actions.push(btn('Resume', 'play', () => Downloads.resume(r.id), PRIMARY));
+    else if (r.status === 'failed') actions.push(btn('Retry', 'refresh-cw', () => Downloads.resume(r.id), PRIMARY));
+    else actions.push(btn('Pause', 'pause', () => Downloads.pause(r.id)));
+    actions.push(btn('Details', 'info', () => this.details(r)), btn(done || r.status === 'failed' ? 'Remove' : 'Cancel', 'trash-2', () => { if (confirm(`Remove “${r.title}” and its stored data?`)) Downloads.remove(r.id); }));
+    return h('div', { class: CARD + ' flex flex-col gap-3 sm:flex-row sm:items-center', 'data-status': r.status },
+      h('input', { type: 'checkbox', checked: this.selected.has(r.id), 'aria-label': 'Select ' + r.title, onchange: (e) => { e.target.checked ? this.selected.add(r.id) : this.selected.delete(r.id); this.renderDownloads(); } }),
+      r.thumbnail ? h('img', { src: r.thumbnail, alt: '', referrerPolicy: 'no-referrer', class: 'h-14 w-24 rounded-lg object-cover' }) : h('div', { class: 'flex h-14 w-24 items-center justify-center rounded-lg bg-elevated text-slate-500' }, icon('clapperboard')),
+      h('div', { class: 'min-w-0 flex-1' },
+        h('div', { class: 'truncate text-sm font-semibold text-white' }, r.title),
+        h('div', { class: 'text-[11px] text-slate-400' }, `${r.domain} · ${r.status.toUpperCase()}`),
+        h('div', { class: 'text-[11px] text-slate-500' }, info.filter(Boolean).join(' · ')),
+        done ? null : h('div', { class: 'mt-1 h-1.5 overflow-hidden rounded bg-elevated' }, h('div', { class: 'h-full bg-indigo-500', style: `width:${pct}%` })),
+        r.note ? h('div', { class: 'mt-1 text-[11px] text-amber-300' }, r.note) : null),
+      h('div', { class: 'flex flex-wrap gap-1.5' }, actions));
+  },
+  modal(title, ...body) {
+    const d = $('modal');
+    d.replaceChildren(h('div', { class: 'flex items-center justify-between gap-3' }, h('h2', { class: 'text-base font-semibold' }, title), btn('Close', 'x', () => d.close())), ...body);
+    if (!d.open) d.showModal();
+  },
+  details(r) {
+    const rows = [['Title', r.title], ['Source page', r.source], ['Type', r.kind.toUpperCase()], ['Quality', r.quality], ['Stored in', [...new Set(r.parts.map((p) => ({ opfs: 'OPFS', cache: 'CacheStorage', idb: 'IndexedDB' }[p.store])))].join(', ') || 'nothing yet'], ['Parts', `${r.parts.length}${r.count ? ' of ' + r.count : ''}`], ['Size', fmtBytes(r.received)], ['Added', new Date(r.created).toLocaleString()], ['Note', r.note || '—']];
+    this.modal('Download details', h('dl', { class: 'mt-3 space-y-2 text-xs' }, rows.map(([k, v]) => h('div', {}, h('dt', { class: 'text-slate-500' }, k), h('dd', { class: 'break-all text-slate-200' }, v)))));
+  },
+  async downloadPanel() {
+    const ctx = Player.ctx; if (!ctx) return;
+    this.modal('Download', h('p', { class: 'mt-3 text-xs text-slate-400' }, 'Preparing: checking what this source permits…'));
+    const plan = ctx.offlineId ? { options: [], reason: 'This is already an offline copy.' } : await Downloads.plan(ctx);
+    if (Player.ctx !== ctx || !$('modal').open) return;
+    const head = [ctx.thumbnail ? h('img', { src: ctx.thumbnail, alt: '', referrerPolicy: 'no-referrer', class: 'mt-3 h-32 w-full rounded-lg object-cover' }) : null, h('p', { class: 'mt-3 text-sm font-semibold' }, ctx.title), h('p', { class: 'text-xs text-slate-400' }, 'Source: ' + ctx.domain)];
+    if (!plan.options.length) return this.modal('Download', ...head, h('p', { class: 'mt-3 rounded-lg border border-amber-500/30 bg-amber-500/10 p-3 text-xs text-amber-200' }, `${plan.restricted ? 'Restricted' : 'Unavailable'}: ${plan.reason}`));
+    const est = await navigator.storage?.estimate?.().catch(() => null);
+    const size = (o) => (o.size ? (o.approx ? '≈ ' : '') + fmtBytes(o.size) : 'Size unknown');
+    const sel = h('select', { id: 'dlQuality', class: 'mt-1 w-full rounded-lg border border-borderline bg-canvas p-2 text-sm' }, plan.options.map((o, i) => h('option', { value: i }, `${o.label} — ${size(o)}`)));
+    const want = +Settings.dlQ;
+    if (want) sel.value = String(Math.max(0, plan.options.findIndex((o) => o.height && o.height <= want)));
+    const go = btn('Confirm download', 'download', async () => {
+      go.disabled = true;
+      const opt = plan.options[+sel.value];
+      if (opt.height) setSetting('dlQ', opt.height);
+      const subs = [...Player.video.textTracks].filter((t) => t.omniText).map((t) => ({ text: t.omniText, label: t.label, lang: t.language }));
+      try { await Downloads.create(ctx, plan, opt, subs); $('modal').close(); toast('Added to Downloads'); }
+      catch (e) { toast(e.message); go.disabled = false; }
+    }, PRIMARY + ' mt-4');
+    this.modal('Download', ...head,
+      h('label', { class: 'mt-3 block text-xs text-slate-400' }, 'Download quality (independent of playback)', sel),
+      h('p', { class: 'mt-2 text-[11px] text-slate-500' }, est ? `Browser storage available: about ${fmtBytes(est.quota - est.usage)}.` : 'This browser does not report free storage.'),
+      h('p', { class: 'text-[11px] text-slate-500' }, plan.kind === 'hls' && !window.MediaSource && !window.ManagedMediaSource ? 'This browser cannot play HLS offline.' : 'Plays offline inside OmniPlay. The browser may still evict stored data.'), go);
+  },
+  async renderStorage() {
+    const box = $('storageBox'); box.replaceChildren(h('p', { class: 'text-xs text-slate-500' }, 'Measuring storage…'));
+    const u = await Blobs.usage();
+    const est = await navigator.storage?.estimate?.().catch(() => null);
+    const persisted = await navigator.storage?.persisted?.().catch(() => false);
+    const known = new Set(Downloads.items.map((r) => r.id));
+    const orphans = [...(u.ids || [])].filter((id) => !known.has(id));
+    const val = (n) => (n == null ? 'Not available' : fmtBytes(n));
+    const ratio = est?.quota ? est.usage / est.quota : 0;
+    box.replaceChildren(...[
+      h('h3', { class: 'text-sm font-semibold' }, 'Storage'),
+      h('div', { class: 'mt-2 grid grid-cols-2 gap-2 text-xs sm:grid-cols-5' }, [['OPFS', val(u.opfs)], ['CacheStorage', val(u.cache)], ['IndexedDB', val(u.idb)], ['Total (browser)', val(est?.usage)], ['Quota', val(est?.quota)]].map(([k, v]) => h('div', {}, h('div', { class: 'text-slate-500' }, k), h('div', { class: 'font-semibold' }, v)))),
+      ratio > 0.8 ? h('p', { class: 'mt-2 text-xs text-amber-300' }, 'Storage is more than 80% full.') : null,
+      h('p', { class: 'mt-2 text-[11px] text-slate-500' }, persisted ? 'Persistent storage granted.' : 'Storage is “best effort”: the browser can clear it.'),
+      h('div', { class: 'mt-2 flex flex-wrap gap-2' },
+        btn('Request persistent storage', null, async () => { const ok = await navigator.storage?.persist?.().catch(() => false); toast(ok ? 'Persistent storage granted' : 'The browser did not grant it'); this.renderStorage(); }),
+        orphans.length && !Downloads.running.size ? btn(`Clean up ${orphans.length} leftover item(s)`, null, async () => { for (const id of orphans) await Blobs.remove(id); this.renderStorage(); }) : null,
+        btn('Clear all downloads', 'trash-2', async () => { if (!confirm('Delete every download and its stored data?')) return; for (const r of [...Downloads.items]) await Downloads.remove(r.id); this.renderStorage(); }))].filter(Boolean));
+  },
+  renderSettings() {
+    const check = (k, label) => h('label', { class: 'flex items-center gap-2' }, h('input', { type: 'checkbox', checked: Settings[k], onchange: (e) => setSetting(k, e.target.checked) }), label);
+    const select = (k, label, opts) => h('label', { class: 'flex items-center justify-between gap-3' }, label, h('select', { class: 'rounded-lg border border-borderline bg-canvas px-2 py-1', onchange: (e) => setSetting(k, /^\d+$/.test(e.target.value) ? +e.target.value : e.target.value) }, opts.map(([v, t]) => h('option', { value: v, selected: String(Settings[k]) === String(v) }, t))));
+    const q = [144, 240, 360, 480, 720, 1080, 1440, 2160, 4320].map((n) => [n, n + 'p']);
+    $('settingsBody').replaceChildren(
+      select('watchQ', 'Preferred playback quality', [['auto', 'Auto'], ...q]), select('dlQ', 'Preferred download quality', [['ask', 'Highest offered'], ...q]),
+      check('autoplay', 'Autoplay videos'), check('capToPlayer', 'Auto quality: don’t exceed the player’s size'), select('concurrency', 'Simultaneous downloads', [[1, '1'], [2, '2'], [3, '3'], [4, '4']]),
+      check('autoResume', 'Resume interrupted downloads on startup'), check('cleanFailed', 'On startup, remove failed downloads older than 7 days'), check('cleanWatched', 'On startup, remove downloads watched to the end'),
+      btn('Clear history and saved positions', 'trash-2', () => { if (!confirm('Clear watch history and positions?')) return; History.items = []; History.save(); Store.set('omniplay_positions_v2', {}); toast('Cleared'); }));
+  },
+  renderHome() {
+    $('registryBody').replaceChildren(...AdapterRegistry.list.map((a) => { const c = a.getCapabilities(); const last = Store.get('omniplay_compat_v2', {})[a.name];
+      return h('tr', { class: 'border-t border-borderline/60 align-top' }, [a.name, a.domain, a.method, a.formats, c.quality, c.subtitles, c.download ? 'Yes' : 'No', c.auth, c.limits + (last ? ` Last attempt: ${last}.` : '')].map((v) => h('td', { class: 'px-2 py-1.5' }, v))); }));
+    $('methodList').replaceChildren(...METHODS.map((m) => h('li', {}, m)));
+  },
+};
+
+// ===== App wiring =====
+const App = {
+  seq: 0,
+  async load(raw, title, pageSource) {
+    const seq = ++this.seq;
+    let u; try { u = OmniStreamEngine.validate(raw); } catch (e) { UI.feedback(e.message); return; }
+    UI.feedback(''); $('urlInput').value = u.href; $('clearInputBtn').classList.remove('hidden');
+    UI.view('player');
+    Player.teardown(); Player.ctx = null;
+    $('emptyState').classList.add('hidden'); Player.video.classList.add('hidden'); $('resetPlayerBtn').classList.remove('hidden');
+    Player.overlay('loading', 'Detecting…'); Player.setState('Detecting');
+    let ctx;
+    try { ctx = await OmniStreamEngine.detect(u.href, { pageSource, log: (t) => { if (seq === this.seq) $('loadingText').textContent = t; } }); }
+    catch (e) { if (seq === this.seq) Player.fail(classify(e)); return; }
+    if (seq !== this.seq) return;
+    if (title) ctx.title = title;
+    History.add(ctx);
+    await Player.play(ctx);
+    UI.renderLists();
+    if (ctx.platform && ctx.candidates.length) { const c = Store.get('omniplay_compat_v2', {}); c[ctx.platform] = `tried ${ctx.candidates[0].method} on ${new Date().toLocaleDateString()}`; Store.set('omniplay_compat_v2', c); }
+  },
+  init() {
+    Player.init();
+    document.querySelectorAll('[data-icon]').forEach((e) => e.replaceWith(icon(e.dataset.icon, e.className)));
+    const click = (id, f) => $(id).addEventListener('click', f);
+    $('urlForm').addEventListener('submit', (e) => { e.preventDefault(); this.load($('urlInput').value); });
+    $('urlInput').addEventListener('input', () => { $('clearInputBtn').classList.toggle('hidden', !$('urlInput').value); UI.feedback(''); });
+    click('clearInputBtn', () => { $('urlInput').value = ''; $('clearInputBtn').classList.add('hidden'); $('urlInput').focus(); });
+    click('pasteBtn', async () => { try { const t = (await navigator.clipboard.readText()).trim(); if (t) { $('urlInput').value = t; $('clearInputBtn').classList.remove('hidden'); UI.feedback('URL pasted. Press Enter or Play.', true); } } catch { UI.feedback('Clipboard access is blocked here. Press Ctrl+V / ⌘V in the box.'); } $('urlInput').focus(); });
+    click('inspectBtn', () => { const src = $('pageSource').value.trim(); if (!src) return UI.feedback('Paste the page’s HTML source first.'); this.load($('urlInput').value, null, src.slice(0, 3e6)); });
+    document.querySelectorAll('.demo-btn').forEach((b) => b.addEventListener('click', () => this.load(b.dataset.demoUrl, b.dataset.demoTitle)));
+    document.querySelectorAll('[data-nav]').forEach((b) => b.addEventListener('click', () => UI.view(b.dataset.nav)));
+    click('resetPlayerBtn', () => { this.seq++; Player.reset(); UI.renderLists(); UI.feedback(''); });
+    click('retryPlaybackBtn', () => { const c = Player.ctx; if (c?.offlineId) Downloads.playOffline(c.offlineId); else this.load(c?.url || $('urlInput').value); });
+    click('tryNextBtn', () => { const c = Player.ctx; if (c) Player.play(c, (Player.index + 1) % c.candidates.length); });
+    click('downloadBtn', () => UI.downloadPanel());
+    click('saveToQueueBtn', () => { const c = Player.ctx; if (!c || c.offlineId) return; const i = Queue.items.find((x) => x.url === c.url); if (i) Queue.remove(i.id); else { Queue.items.push(Queue.entry(c, c.candidates[Player.index]?.kind || 'embed')); Queue.save(); } UI.updateQueueBtn(); });
+    click('copyUrlBtn', async () => { try { await navigator.clipboard.writeText(Player.ctx.sourceUrl || Player.ctx.url); toast('URL copied'); } catch { $('urlInput').select(); toast(document.execCommand('copy') ? 'URL copied' : 'Could not copy'); } });
+    click('prevBtn', () => Queue.step(-1)); click('nextBtn', () => Queue.step(1));
+    const speed = $('speedSelect'); speed.value = String(Settings.speed);
+    speed.onchange = () => { setSetting('speed', +speed.value); Player.video.playbackRate = Player.video.defaultPlaybackRate = +speed.value; };
+    const loop = (on) => { Player.video.loop = on; $('loopToggleBtn').setAttribute('aria-pressed', on); $('loopToggleBtn').classList.toggle('text-indigo-300', on); };
+    click('loopToggleBtn', () => loop(!Player.video.loop));
+    const pip = async () => { try { if (document.pictureInPictureElement) await document.exitPictureInPicture(); else await Player.video.requestPictureInPicture(); } catch { toast('Picture-in-Picture is not available right now'); } };
+    click('pipBtn', pip); if (!document.pictureInPictureEnabled) { $('pipBtn').disabled = true; $('pipBtn').title = 'Not supported in this browser'; }
+    const full = () => { const v = Player.video, t = v.classList.contains('hidden') ? $('playerStage') : v; if (document.fullscreenElement) document.exitFullscreen(); else if (t.requestFullscreen) t.requestFullscreen().catch(() => toast('Fullscreen was blocked')); else v.webkitEnterFullscreen?.(); };
+    click('fullscreenBtn', full);
+    $('subFile').addEventListener('change', async (e) => { const f = e.target.files[0]; if (!f || !Player.ctx) return; const lang = (/\.([a-z]{2})\.\w+$/i.exec(f.name) || [])[1] || ''; await Player.addSubtitle({ text: await f.text(), label: f.name, lang }, true); e.target.value = ''; toast('Subtitles loaded'); });
+    click('subEarlier', () => Player.shiftSubs(-0.5)); click('subLater', () => Player.shiftSubs(0.5));
+    document.addEventListener('keydown', (e) => {
+      if (e.ctrlKey || e.metaKey || e.altKey || $('modal').open || /INPUT|TEXTAREA|SELECT|BUTTON|SUMMARY|A/.test(e.target.tagName)) return;
+      const v = Player.video; if (v.classList.contains('hidden') || !Player.ctx) return;
+      const k = e.key.toLowerCase();
+      const acts = { ' ': () => (v.paused ? v.play() : v.pause()), k: () => (v.paused ? v.play() : v.pause()), j: () => { v.currentTime -= 10; }, l: () => { v.currentTime += 10; }, arrowleft: () => { v.currentTime -= 5; }, arrowright: () => { v.currentTime += 5; }, arrowup: () => { v.volume = Math.min(1, v.volume + 0.1); }, arrowdown: () => { v.volume = Math.max(0, v.volume - 0.1); }, m: () => { v.muted = !v.muted; }, f: full, p: pip, r: () => loop(!v.loop), n: () => Queue.step(1), b: () => Queue.step(-1), c: () => { const s = $('subSelect'); s.value = s.value === '-1' && s.options.length > 1 ? '0' : '-1'; s.onchange(); } };
+      if (acts[k]) { e.preventDefault(); acts[k](); }
+    });
+    for (const [id, t] of [['tabHistory', 'history'], ['tabQueue', 'queue']]) click(id, () => { UI.tab = t; UI.renderLists(); });
+    click('clearListBtn', () => { const L = UI.tab === 'history' ? History : Queue; if (confirm(UI.tab === 'history' ? 'Clear all recent items?' : 'Clear the entire queue?')) { L.items = []; L.save(); UI.updateQueueBtn(); } });
+    const auto = $('autoplayQueueToggle'); auto.checked = !!Queue.autoplay; auto.onchange = () => { Queue.autoplay = auto.checked; Store.set('omniplay_autoplay_queue_v1', auto.checked); };
+    document.querySelectorAll('[data-filter]').forEach((b) => b.addEventListener('click', () => { UI.filter = b.dataset.filter; UI.renderDownloads(); }));
+    $('dlSearch').oninput = (e) => { UI.search = e.target.value.toLowerCase(); UI.renderDownloads(); };
+    $('dlSort').onchange = (e) => { UI.sort = e.target.value; UI.renderDownloads(); };
+    click('dlRemoveSel', async () => { if (!confirm(`Remove ${UI.selected.size} download(s)?`)) return; for (const id of [...UI.selected]) await Downloads.remove(id); UI.renderStorage(); });
+    Downloads.listeners.push(() => { $('navBadge').textContent = Downloads.running.size || ''; if (UI.current === 'downloads') UI.renderDownloads(); });
+    window.addEventListener('pagehide', () => Player.savePosition(true));
+    window.addEventListener('offline', () => toast('You are offline. Downloads can still play.'));
+    UI.renderHome(); UI.renderLists(); UI.view('home'); Player.setState('Idle');
+    Downloads.init();
+  },
+};
+App.init();
+
+})();
+  </script>
+</body>
+</html>
